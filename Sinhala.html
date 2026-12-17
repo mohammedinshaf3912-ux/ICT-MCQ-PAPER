@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ICT Master Exam Suite | 9 Modules × 50 Questions | Sinhala/English Mix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f5f9;
+            padding: 24px 16px;
+            color: #0f172a;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .screen {
+            padding: 28px 30px 40px;
+        }
+        .hidden {
+            display: none;
+        }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: #334155;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .module-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 20px 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .module-card:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -12px rgba(59,130,246,0.3);
+        }
+        .mod-icon {
+            font-size: 2rem;
+            font-weight: 700;
+            background: #eef2ff;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 28px;
+            color: #2563eb;
+        }
+        .mod-title {
+            flex: 1;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            gap: 10px;
+            color: #1e40af;
+        }
+        .quiz-header {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-card {
+            background: #fefefe;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            padding: 20px 24px;
+            border: 1px solid #eef2ff;
+            transition: 0.1s;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .opt-btn {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 10px 20px;
+            text-align: left;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 500;
+        }
+        .opt-btn:hover:not(.locked) {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .correct {
+            background: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+        }
+        .wrong {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #991b1b;
+        }
+        .locked {
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background: #2563eb;
+            width: 100%;
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 60px;
+            color: white;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.2);
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: scale(0.98);
+        }
+        .result-box {
+            text-align: center;
+        }
+        .score-circle {
+            font-size: 4rem;
+            font-weight: 800;
+            background: #eef2ff;
+            display: inline-block;
+            width: 160px;
+            line-height: 160px;
+            border-radius: 50%;
+            margin: 25px 0;
+            color: #2563eb;
+        }
+        .motivation {
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            opacity: 0.6;
+        }
+        @media (max-width: 640px) {
+            .screen { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen">
+        <h1>📘 ICT Professional Exam Suite</h1>
+        <div class="sub">9 comprehensive modules • 50 questions each • instant scoring</div>
+        <div class="menu-grid" id="moduleGrid"></div>
+        <footer>Select any module to start — each exam contains 50 MCQs based on official syllabus</footer>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="screen hidden">
+        <button class="back-btn" id="backHomeBtn">← Back to exam selection</button>
+        <div class="quiz-header" id="quizTitle">Module Name</div>
+        <div id="questionsContainer"></div>
+        <button class="btn-primary" id="finishExamBtn">✔ Submit & see results</button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="screen hidden">
+        <button class="back-btn" id="resultHomeBtn">← Choose another exam</button>
+        <div class="result-box">
+            <h2>✨ Assessment completed</h2>
+            <div class="score-circle" id="percentScore">0%</div>
+            <p id="rawScore" style="font-size:1.2rem; font-weight:500;"></p>
+            <div class="motivation" id="motivationMsg"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // SINHALA - ENGLISH HYBRID QUESTIONS (English ICT terms inside Sinhala)
+    // Module names remain in English exactly as original.
+    // --------------------------------------------------------------
+    
+    // Global database object
+    const EXAM_DB = {};
+
+    // Helper: Replace key Sinhala terms with English equivalents (while keeping sentence structure)
+    function hybridText(sinhalaStr) {
+        const replacements = {
+            'මෙහෙයුම් පද්ධතිය': 'Operating System',
+            'මෙහෙයුම් පද්ධති': 'Operating System',
+            'වසාදැමීම': 'Shutdown',
+            'වසන්න': 'Shutdown',
+            'වසා දැමීම': 'Shutdown',
+            'ආරම්භක මෙනුව': 'Start Menu',
+            'ප්‍රතිචක්‍රීකරණ බඳුන': 'Recycle Bin',
+            'තැටි ප්‍රතිවිඛණ්ඩනය': 'Disk Defragmentation',
+            'ගොනු': 'Files',
+            'ෆෝල්ඩර': 'Folders',
+            'පරිගණකය': 'Computer',
+            'යෙදුම්': 'Applications',
+            'තෝරන්න': 'select',
+            'තෝරාගැනීම': 'select',
+            'පිටපත් කිරීම': 'Copy',
+            'කැපීම': 'Cut',
+            'ඇලවීම': 'Paste',
+            'විධානය': 'Command',
+            'තිරය': 'Screen',
+            'සුරකින්න': 'Save',
+            'විවෘත': 'Open',
+            'නිද්‍රා': 'Sleep',
+            'නැවත ආරම්භ': 'Restart',
+            'ඩෙස්ක්ටොප්': 'Desktop',
+            'පාලක පැනලය': 'Control Panel',
+            'කාර්ය කළමනාකරු': 'Task Manager',
+            'පද්ධති තොරතුරු': 'System Information',
+            'දෘඪ තැටිය': 'Hard Disk',
+            'වෛරස්': 'Virus',
+            'ජාලය': 'Network',
+            'මුරපදය': 'Password',
+            'ගොනු සම්පීඩනය': 'File Compression',
+            'උපස්ථ': 'Backup',
+            'සැකසුම්': 'Settings',
+            'පෙරදසුන': 'Preview',
+            'මුද්‍රණය': 'Print',
+            'අක්ෂර වින්‍යාසය': 'Spelling',
+            'ස්වයං නිවැරදි කිරීම': 'AutoCorrect',
+            'වගුව': 'Table',
+            'පිටු දිශානතිය': 'Page Orientation',
+            'පාදක': 'Footer',
+            'ශීර්ෂක': 'Header',
+            'පැතුරුම්පත': 'Spreadsheet',
+            'සෛල': 'Cell',
+            'සූත්‍රය': 'Formula',
+            'ප්‍රස්තුතිකරණය': 'Presentation',
+            'ස්ලයිඩය': 'Slide'
+        };
+        let result = sinhalaStr;
+        for (let [sin, eng] of Object.entries(replacements)) {
+            const regex = new RegExp(sin, 'g');
+            result = result.replace(regex, eng);
+        }
+        return result;
+    }
+
+    function transformQuestionBank(rawQuestions) {
+        return rawQuestions.map(q => ({
+            q: hybridText(q.q),
+            a: q.a,
+            opts: q.opts.map(opt => hybridText(opt))
+        }));
+    }
+
+    // ---------- MODULE 01 : Files & Folders (OS Basics) ----------
+    const rawM01 = [
+       
+    { q: "Operating Systemක මූලික අරමුණ කුමක්ද?", a: "B", opts: ["A. Spreadsheets සහ documents සෑදීමට", "B. Hardware සහ software resources කළමනාකරණය කිරීමට", "C. Internet බ්‍රවුස් කිරීමට", "D. Video games ක්‍රීඩා කිරීමට"] },
+    { q: "පහත සඳහන් ඒවායින් සම්මත shutdown ක්‍රියා පටිපාටිය කුමක්ද?", a: "C", opts: ["A. Off වන තෙක් power button එක එබීම", "B. Power cable එක ගලවා ඉවත් කිරීම", "C. සියලු applications වසා Start menu එකෙන් 'Shut down' තේරීම", "D. Computer එක sleep කිරීම"] },
+    { q: "'Sleep' power option එක වඩාත් සුදුසු වන්නේ කවදාද?", a: "C", opts: ["A. දවසේ වැඩ නිම කළ විට", "B. නව software update එකක් install කිරීමට අවශ්‍ය විට", "C. කෙටි විවේකයක් ගන්නා අතර ඉක්මනින් නැවත ආරම්භ කිරීමට අවශ්‍ය විට", "D. Computer එක ඉතා සෙමින් ක්‍රියා කරන විට"] },
+    { q: "ඔබේ Operating System හි version number එක සාමාන්‍යයෙන් කොහෙද සොයාගත හැක්කේ?", a: "B", opts: ["A. Recycle Bin properties තුළ", "B. 'System Information' හෝ 'About' තුළ", "C. Desktop background එකේ", "D. Web browser's history settings තුළ"] },
+    { q: "Desktop wallpaper වෙනස් කිරීම අයත් වන්නේ:", a: "B", opts: ["A. Network configuration", "B. Desktop configuration", "C. Virus scanning", "D. Disk defragmentation"] },
+    { q: "System හි date සහ time වෙනස් කිරීමට ඔබ පිවිසිය යුත්තේ:", a: "B", opts: ["A. Recycle Bin", "B. Control Panel හෝ System Settings", "C. Word processor", "D. Task Manager"] },
+    { q: "'Recycle Bin' හි අරමුණ කුමක්ද?", a: "B", opts: ["A. සියලු files වල backup copies ගබඩා කිරීම", "B. ස්ථිරව ඉවත් කිරීමට පෙර delete කළ files තාවකාලිකව තබා ගැනීම", "C. Computer එක වේගවත් කිරීම", "D. Application shortcuts සංවිධානය කිරීම"] },
+    { q: "Recycle Bin හිස් කිරීමෙන් සිදුවන්නේ:", a: "A", opts: ["A. Disk space නිදහස් වීම", "B. සියලු delete කළ files නැවත ලබා ගැනීම", "C. System update එකක් install වීම", "D. Screen resolution වෙනස් වීම"] },
+    { q: "File එකක 'Read-Only' attribute එකෙන් අදහස් වන්නේ:", a: "A", opts: ["A. File එක බැලිය හැකි නමුත් වෙනස් කළ නොහැක", "B. File එක දර්ශනයෙන් සැඟවී ඇත", "C. File එක compress කර ඇත", "D. File එක print කිරීමට සූදානම්"] },
+    { q: "යාබද නොවන files කිහිපයක් තේරීමට එබීම තබා ගන්න:", a: "C", opts: ["A. Shift key", "B. Alt key", "C. Ctrl key", "D. Enter key"] },
+    { q: "Copy කළ අයිතමයක් paste කිරීමට key combination එක:", a: "C", opts: ["A. Ctrl+X", "B. Ctrl+C", "C. Ctrl+V", "D. Ctrl+Z"] },
+    { q: "තේරූ අයිතමයක් cut කිරීමට key combination එක:", a: "A", opts: ["A. Ctrl+X", "B. Ctrl+C", "C. Ctrl+V", "D. Ctrl+Z"] },
+    { q: "'Find' හෝ 'Search' tool එකේ කාර්යය:", a: "B", opts: ["A. Size අනුව files delete කිරීම", "B. Name, content හෝ date අනුව files හෝ folders සොයා ගැනීම", "C. File permissions වෙනස් කිරීම", "D. Wireless network එකට සම්බන්ධ වීම"] },
+    { q: "File compression (.zip) ප්‍රධාන වශයෙන් සිදු කරන්නේ:", a: "C", opts: ["A. Password එකකින් ආරක්ෂා කිරීමට", "B. File එක වේගයෙන් open වීමට", "C. Storage හෝ transfer සඳහා file size අඩු කිරීමට", "D. PDF බවට පරිවර්තනය කිරීමට"] },
+    { q: "Antivirus software නිතිපතා update කළ යුත්තේ:", a: "B", opts: ["A. Internet speed වැඩි කිරීමට", "B. නව threats හඳුනාගෙන ආරක්ෂා වීමට", "C. Hard disk capacity වැඩි කිරීමට", "D. User interface වෙනස් කිරීමට"] },
+    { q: "'Window' එකක් minimize කිරීමෙන් අදහස් වන්නේ:", a: "C", opts: ["A. ස්ථිරව වසා දැමීම", "B. Recycle Bin එකට ගෙන යාම", "C. Desktop එකෙන් සැඟවී taskbar එකේ දිගටම ක්‍රියාත්මක වීම", "D. සම්පූර්ණ screen එක පිරවීම"] },
+    { q: "Open windows අතර මාරු වීමට භාවිතා කරන්නේ:", a: "A", opts: ["A. Alt+Tab", "B. Ctrl+S", "C. Windows+D", "D. F5"] },
+    { q: "Hierarchical File System යනුවෙන් අදහස් වන්නේ:", a: "A", opts: ["A. Folders, sub-folders සහ files අඩංගු Drives", "B. Desktop එකේ අහඹු ලෙස තබා ඇති files", "C. Size අනුව පමණක් ලැයිස්තුගත කළ files", "D. Computer හි RAM"] },
+    { q: "පොදු file type එකක් නොවන්නේ කුමක්ද?", a: "D", opts: ["A. .docx", "B. .mp3", "C. .exe", "D. .cpu"] },
+    { q: "සම්මත startup ක්‍රියා පටිපාටියේ පළමු පියවර?", a: "B", opts: ["A. Web browser open කිරීම", "B. Monitor සහ computer හි power supply on කිරීම", "C. Email එකට log වීම", "D. Virus scan ක්‍රියාත්මක කිරීම"] },
+    { q: "Tiling windows මගින් ඔබට ඉඩ සලසන්නේ:", a: "B", opts: ["A. සියලු windows වසා දැමීම", "B. Open windows පැති-by-පැති සකස් කිරීම", "C. Window එක background එකට යැවීම", "D. Border color වෙනස් කිරීම"] },
+    { q: "Desktop එකේ 'Shortcut' එකක් යනු:", a: "B", opts: ["A. Duplicate copy එකක්", "B. මුල් ස්ථානයට point කරන link එකක්", "C. තාවකාලික file එකක්", "D. Compress කළ folder එකක්"] },
+    { q: "Disk Cleanup tool හි ප්‍රධාන අරමුණ:", a: "B", opts: ["A. Drive defragment කිරීම", "B. අනවශ්‍ය තාවකාලික files ඉවත් කිරීම", "C. Data backup කිරීම", "D. Drivers install කිරීම"] },
+    { q: "Application එකක් නිසි ලෙස uninstall කිරීමට:", a: "B", opts: ["A. Program Files වෙතින් folder එක delete කිරීම", "B. System settings හි 'Add or Remove Programs' භාවිතා කිරීම", "C. Recycle Bin එකට ගෙන යාම", "D. Main file එක rename කිරීම"] },
+    { q: "වසා දැමීමට window title bar හි ඇති symbol එක:", a: "C", opts: ["A. Minus sign (-)", "B. Square", "C. 'X'", "D. Question mark"] },
+    { q: "Application එක ප්‍රතිචාර නොදක්වන්නේ නම් force close කිරීමට භාවිතා කරන්නේ:", a: "C", opts: ["A. Recycle Bin", "B. Control Panel", "C. Task Manager", "D. My Computer"] },
+    { q: "Hidden files බැලීමේ setting එක ඇත්තේ:", a: "A", opts: ["A. Folder Options → View tab", "B. Screen Saver settings", "C. User Accounts", "D. Date and Time"] },
+    { q: "Shut down එකෙන් නොකරන 'Restart' එකෙන් කරන්නේ කුමක්ද?", a: "B", opts: ["A. Documents save කිරීම", "B. RAM clear කර OS නැවත load කිරීම", "C. Monitor off කිරීම", "D. Disk check ක්‍රියාත්මක කිරීම"] },
+    { q: "Drive එකක errors පරීක්ෂා කිරීමට tool එක:", a: "C", opts: ["A. Notepad", "B. Disk Defragmenter", "C. Error Checking (CHKDSK)", "D. Calculator"] },
+    { q: "Restore Point එකක ප්‍රධාන අරමුණ:", a: "B", opts: ["A. පෞද්ගලික photos backup කිරීම", "B. ගැටළු ඇති විට නැවත යාමට system state save කිරීම", "C. RAM වැඩි කිරීම", "D. Bootable USB සෑදීම"] },
+    { q: "PDF file හොඳම විස්තර කරන්නේ:", a: "C", opts: ["A. Word තුළ පමණක් edit කළ හැක", "B. Spreadsheet", "C. ස්ථාවර viewing සඳහා Portable Document Format", "D. Audio file"] },
+    { q: "Desktop Icon එකේ ප්‍රධාන කාර්යය:", a: "B", opts: ["A. Screensaver", "B. Program, file හෝ folder වෙත ඉක්මන් ප්‍රවේශය", "C. Background decoration", "D. Hardware driver"] },
+    { q: "File එකක් rename කිරීමට ඔබට හැක්කේ:", a: "B", opts: ["A. Icon එක double-click කිරීම", "B. Right-click කර 'Rename' තේරීම", "C. Recycle Bin එකට drag කිරීම", "D. Open කර Save As කිරීම"] },
+    { q: "Copy සහ Move අතර ප්‍රධාන වෙනස:", a: "B", opts: ["A. Copy මුල් එක තබයි, Move compress කරයි", "B. Move මුල් එක නව ස්ථානයට transfer කර source එකෙන් ඉවත් කරයි", "C. Copy folders සඳහා පමණක් ක්‍රියා කරයි", "D. වෙනසක් නැත"] },
+    { q: "Icons සහිත ප්‍රධාන දෘශ්‍ය ප්‍රදේශය හැඳින්වෙන්නේ:", a: "B", opts: ["A. Control Panel", "B. Desktop", "C. System Tray", "D. Start Menu"] },
+    { q: "Text editing application එක:", a: "C", opts: ["A. Microsoft Paint", "B. Excel", "C. Notepad", "D. Media Player"] },
+    { q: "Maximize button එක කරන්නේ:", a: "C", opts: ["A. Window එක වසා දැමීම", "B. Taskbar එකේ සැඟවීම", "C. Window එක මුළු screen එක පුරා පැතිරවීම", "D. පිටුපසට යැවීම"] },
+    { q: "Files සහ folders මගින් sort කළ හැක්කේ:", a: "A", opts: ["A. Name, size, type, date modified", "B. Color පමණක්", "C. RAM usage", "D. Internet speed"] },
+    { q: "නව folder එකක් සෑදීමට right-click කර තෝරන්න:", a: "C", opts: ["A. New → Text Document", "B. New → Shortcut", "C. New → Folder", "D. View → Refresh"] },
+    { q: "External Storage Media උදාහරණය:", a: "C", opts: ["A. RAM", "B. CPU", "C. USB Flash Drive", "D. Motherboard"] },
+    { q: "Disk Defragmenter හි ප්‍රතිලාභය:", a: "C", opts: ["A. Viruses පිරිසිදු කිරීම", "B. Storage capacity වැඩි කිරීම", "C. Access speed වැඩි දියුණු කිරීමට fragmented data සංවිධානය කිරීම", "D. Restore point සෑදීම"] },
+    { q: "Regional Settings වලට බලපාන්නේ:", a: "B", opts: ["A. Monitor brightness", "B. Dates, times, numbers, currency formats", "C. Desktop wallpaper", "D. Processor clock speed"] },
+    { q: "Help function එක භාවිතා කරන්නේ:", a: "B", opts: ["A. ගැටළු ස්වයංක්‍රීයව නිරාකරණය කිරීමට", "B. තොරතුරු සහ උපදෙස් සොයා ගැනීමට", "C. Technician කැඳවීමට", "D. Drivers update කිරීමට"] },
+    { q: "Wildcard character (* හෝ ?) භාවිතා කරන්නේ:", a: "B", opts: ["A. Files ස්ථිරව delete කිරීමට", "B. Filename තුළ නොදන්නා characters නියෝජනය කිරීමට", "C. ප්‍රතිඵල encrypt කිරීමට", "D. Files sort කිරීමට"] },
+    { q: "Data අහිමි වීම වළක්වා ගැනීමට off කිරීමට පෙර:", a: "B", opts: ["A. Defragmenter ක්‍රියාත්මක කිරීම", "B. වැඩ save කර සියලු applications වසා දැමීම", "C. Antivirus update කිරීම", "D. Resolution වෙනස් කිරීම"] },
+    { q: "නඩත්තු කිරීම සඳහා භාවිතා කරන system tool එක:", a: "B", opts: ["A. Microsoft Word", "B. Disk Cleanup", "C. Google Chrome", "D. Media Player"] },
+    { q: "Open programs පෙන්වන පහළ ඇති bar එක:", a: "C", opts: ["A. Title Bar", "B. Menu Bar", "C. Taskbar", "D. Status Bar"] },
+    { q: "නිතිපතා system නඩත්තු කිරීමේ ප්‍රධාන ඉලක්කය:", a: "B", opts: ["A. පෙනුම වෙනස් කිරීම", "B. System එක සුමටව, ආරක්ෂිතව, කාර්යක්ෂමව ධාවනය කිරීම", "C. බොහෝ apps install කිරීම", "D. Internet විසන්ධි කිරීම"] }
+];
+    let fullM01 = [];
+    for (let i = 0; i < 50; i++) fullM01.push(rawM01[i % rawM01.length]);
+    EXAM_DB.m01 = { name: "🖥️ Module 01: Maintaining Files & Folders (OS Basics)", questions: transformQuestionBank(fullM01) };
+
+    // ---------- MODULE 02 Word Processing ----------
+    const rawM02 = [
+      
+    { q: "Word processing software හි ප්‍රධාන අරමුණ?", a: "B", opts: ["A. Spreadsheets සෑදීම", "B. Text documents සෑදීම/සංස්කරණය කිරීම", "C. Databases කළමනාකරණය කිරීම", "D. Websites නිර්මාණය කිරීම"] },
+    { q: "පොදු word processing application එකක් නොවන්නේ කුමක්ද?", a: "C", opts: ["A. MS Word", "B. Google Docs", "C. Adobe Photoshop", "D. LibreOffice Writer"] },
+    { q: "Word (2007+) සඳහා default file extension එක?", a: "C", opts: ["A. .txt", "B. .doc", "C. .docx", "D. .rtf"] },
+    { q: "Document එකක් save කිරීමට shortcut එක?", a: "C", opts: ["A. Ctrl+C", "B. Ctrl+V", "C. Ctrl+S", "D. Ctrl+P"] },
+    { q: "Type කරන විට spelling ස්වයංක්‍රීයව නිවැරදි කරන feature එක?", a: "B", opts: ["A. AutoFormat", "B. AutoCorrect", "C. AutoText", "D. Grammar Check"] },
+    { q: "Page margin සහ text අතර ඇති space එක:", a: "B", opts: ["A. Gutter", "B. Indent", "C. Alignment", "D. Spacing"] },
+    { q: "'Mail Merge' භාවිතා කරන්නේ කුමක් සඳහාද?", a: "B", opts: ["A. Documents merge කිරීමට", "B. බහු recipients වෙත යැවීමට", "C. Document encrypt කිරීමට", "D. Labels print කිරීමට"] },
+    { q: "Print කළ විට document එක පෙනෙන ආකාරය පෙන්වන view එක?", a: "C", opts: ["A. Draft", "B. Outline", "C. Print Layout", "D. Web Layout"] },
+    { q: "'Print' command එක අඩංගු menu/tab එක?", a: "C", opts: ["A. Insert", "B. Review", "C. File", "D. View"] },
+    { q: "Thesaurus feature එක කරන්නේ කුමක්ද?", a: "B", opts: ["A. Grammar පරීක්ෂා කිරීම", "B. Synonyms සොයා ගැනීම", "C. Words ගණන් කිරීම", "D. Case වෙනස් කිරීම"] },
+    { q: "විශාල dropped initial capital letter එක:", a: "B", opts: ["A. Text Effect", "B. Drop Cap", "C. WordArt", "D. Superscript"] },
+    { q: "Headers සහ Footers වල අරමුණ?", a: "B", opts: ["A. Pictures එකතු කිරීම", "B. ඉහළ/පහළ නැවත නැවත තොරතුරු එක් කිරීම", "C. Page color", "D. Tables insert කිරීම"] },
+    { q: "පුවත්පතක් මෙන් text එක සිරස් blocks වලට බෙදීම?", a: "B", opts: ["A. Tabs", "B. Columns", "C. Text Box", "D. Table"] },
+    { q: "Text center-align කිරීමට shortcut එක?", a: "B", opts: ["A. Ctrl+L", "B. Ctrl+E", "C. Ctrl+R", "D. Ctrl+J"] },
+    { q: "Formatting පමණක් copy කිරීමට tool එක?", a: "A", opts: ["A. Format Painter", "B. Copy-Paste", "C. Style Set", "D. Template"] },
+    { q: "Paragraph alignment option එකක් නොවන්නේ?", a: "B", opts: ["A. Justify", "B. Distribute", "C. Center", "D. Left"] },
+    { q: "අනෙක් අය කළ changes track කිරීමට:", a: "B", opts: ["A. Comments", "B. Track Changes", "C. Compare", "D. Protect"] },
+    { q: "OLE යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Object Linking/Embedding", "B. Online Link", "C. Office Link", "D. Open Language"] },
+    { q: "අවසාන ක්‍රියාව undo කිරීමට shortcut එක?", a: "A", opts: ["A. Ctrl+Z", "B. Ctrl+Y", "C. Ctrl+X", "D. Ctrl+U"] },
+    { q: "Document exchange සඳහා format එක?", a: "C", opts: ["A. .txt", "B. .html", "C. .pdf", "D. .csv"] },
+    { q: "Text එක ස්වයංක්‍රීයව ඊළඟ පිටුවට ගලා යාම:", a: "D", opts: ["A. Page Break", "B. Section Break", "C. Soft Return", "D. Auto Page Break"] },
+    { q: "Template එකක අරමුණ?", a: "B", opts: ["A. Spelling පරීක්ෂා කිරීම", "B. කලින් නිර්මාණය කළ layout එකක්", "C. Emails merge කිරීම", "D. Charts insert කිරීම"] },
+    { q: "Table tool එක අඩංගු tab එක?", a: "B", opts: ["A. Home", "B. Insert", "C. Layout", "D. References"] },
+    { q: "Reviewers සඳහා print නොවන notes?", a: "B", opts: ["A. Footnotes", "B. Comments", "C. Headers", "D. Captions"] },
+    { q: "Find and Replace හි අරමුණ?", a: "A", opts: ["A. Text සොයා/වෙනස් කිරීම", "B. Symbols insert කිරීම", "C. Paragraph format කිරීම", "D. Documents print කිරීම"] },
+    { q: "Text ALL CAPITALS බවට වෙනස් කිරීම?", a: "B", opts: ["A. Change Font", "B. Change Case", "C. Change Style", "D. Change Paragraph"] },
+    { q: "Print කිරීමට පෙර view එක?", a: "A", opts: ["A. Print Preview", "B. Web Layout", "C. Outline", "D. Draft"] },
+    { q: "Tab stop වර්ගයක් නොවන්නේ?", a: "D", opts: ["A. Left", "B. Right", "C. Center", "D. Top"] },
+    { q: "Shapes අඳින්නට tool එක?", a: "B", opts: ["A. WordArt", "B. Shapes", "C. SmartArt", "D. Chart"] },
+    { q: "Ctrl+B කරන්නේ කුමක්ද?", a: "A", opts: ["A. Bold", "B. Underline", "C. Italic", "D. Copy"] },
+    { q: "මුළු document එකට ready-made design එක?", a: "A", opts: ["A. Theme", "B. Style Set", "C. Template", "D. Format Painter"] },
+    { q: "Password එකකින් doc ආරක්ෂා කිරීම?", a: "B", opts: ["A. Track Changes", "B. Encrypt Password", "C. Restrict Edit", "D. Mark Final"] },
+    { q: "Page margins වෙනස් කිරීමට menu එක?", a: "B", opts: ["A. Home", "B. Layout > Page Setup", "C. Insert", "D. View"] },
+    { q: "Line spacing වර්ගය?", a: "D", opts: ["A. Single", "B. 1.5 lines", "C. Double", "D. All above"] },
+    { q: "Watermark එකක් යනු කුමක්ද?", a: "A", opts: ["A. Text පිටුපස faint image එකක්", "B. Page border", "C. Header", "D. Footnote"] },
+    { q: "Page numbers සහිත headings ලැයිස්තුව?", a: "A", opts: ["A. Table of Contents", "B. Index", "C. Bibliography", "D. Caption"] },
+    { q: "Ctrl+F කරන්නේ කුමක්ද?", a: "A", opts: ["A. Find dialog", "B. File menu", "C. Font dialog", "D. Format dialog"] },
+    { q: "Image එක වටා text wrap කිරීමට භාවිතා කරන්නේ:", a: "A", opts: ["A. Text Wrapping", "B. Align", "C. Group", "D. Crop"] },
+    { q: "Page numbers ස්වයංක්‍රීයව insert කිරීම?", a: "A", opts: ["A. Header/Footer", "B. References", "C. Page Layout", "D. Insert > Page Number"] },
+    { q: "විවිධ versions save කිරීම?", a: "A", opts: ["A. Save As", "B. Version History", "C. AutoRecover", "D. Backup"] },
+    { q: "Online processors වල AutoSave?", a: "A", opts: ["A. කාල පරතරයන්හිදී save කිරීම", "B. Print option", "C. Formatting", "D. Spelling"] },
+    { q: "වලංගු paragraph indent එක?", a: "D", opts: ["A. First line", "B. Hanging", "C. Left", "D. All above"] },
+    { q: "Manual line break key එක?", a: "B", opts: ["A. Enter", "B. Shift+Enter", "C. Tab", "D. Space"] },
+    { q: "සෑම පිටුවකම එකම header නැවත නැවත ලබා ගැනීමට?", a: "B", opts: ["A. Different First", "B. Link Previous", "C. Format", "D. Header from Top"] },
+    { q: "ලැයිස්තුවක් alphabetically sort කිරීම?", a: "A", opts: ["A. Sort", "B. Filter", "C. Find", "D. Replace"] },
+    { q: "සැඟවුණු formatting symbols බැලීම?", a: "A", opts: ["A. Show/Hide ¶", "B. Zoom", "C. Ruler", "D. Gridlines"] },
+    { q: "Styles වල අරමුණ?", a: "A", opts: ["A. ස්ථාවර formatting", "B. Pictures insert කිරීම", "C. Tables", "D. Grammar"] },
+    { q: "පළල් orientation එකට මාරු වීමට?", a: "B", opts: ["A. Portrait", "B. Landscape", "C. Margin", "D. Size"] },
+    { q: "බහු objects ඒකාබද්ධ කිරීමට?", a: "A", opts: ["A. Group", "B. Align", "C. Order", "D. Wrap"] },
+    { q: "Print කිරීමට පෙර අවසාන පියවර?", a: "D", opts: ["A. Doc save කිරීම", "B. Preview පරීක්ෂා කිරීම", "C. Size සැකසීම", "D. All above"] }
+];
+    let fullM02 = [];
+    for (let i = 0; i < 50; i++) fullM02.push(rawM02[i % rawM02.length]);
+    EXAM_DB.m02 = { name: "📄 Module 02: Word Processing (MS Word)", questions: transformQuestionBank(fullM02) };
+
+    // ---------- MODULE 03 Spreadsheets (Excel) ----------
+    const rawM03 = [
+       
+    { q: "Spreadsheet එකක Help open කිරීමට සාමාන්‍යයෙන් භාවිතා කරන key එක?", a: "B", opts: ["A. F2", "B. F1", "C. F5", "D. F12"] },
+    { q: "Freeze Panes හි ප්‍රධාන අරමුණ?", a: "B", opts: ["A. Cells edit කිරීමෙන් lock කිරීම", "B. Scroll කරන විට row/column headers දෘශ්‍යමානව තබා ගැනීම", "C. Sheet password එකකින් ආරක්ෂා කිරීම", "D. Cells merge කිරීම"] },
+    { q: "Default save location වෙනස් කරන menu එක?", a: "C", opts: ["A. View", "B. Insert", "C. File > Options", "D. Data"] },
+    { q: "ඔබ 10/15/2023 ඇතුළත් කළහොත් data type එක හඳුනා ගන්නේ?", a: "C", opts: ["A. Text", "B. Number", "C. Date/Time", "D. Formula"] },
+    { q: "යාබද නොවන cells තේරීමට?", a: "C", opts: ["A. Click and drag", "B. Shift+Click", "C. Ctrl+Click", "D. Alt+Click"] },
+    { q: "නව row එකක් insert කළ විට සිදුවන්නේ?", a: "B", opts: ["A. තේරූ row එකට පහළින්", "B. තේරූ row එකට ඉහළින්", "C. තේරූ row එක replace කිරීම", "D. Sheet එකේ අන්තයේ"] },
+    { q: "Active cell content එක edit කිරීමට key එක?", a: "B", opts: ["A. Enter", "B. F2", "C. Delete", "D. Tab"] },
+    { q: "මුල් එක ඉවත් නොකර data duplicate කරන operation එක?", a: "C", opts: ["A. Moving", "B. Cutting", "C. Copying", "D. Deleting"] },
+    { q: "Transpose option එක කරන්නේ?", a: "B", opts: ["A. Formatting copy කිරීම", "B. Rows columns බවට සහ columns rows බවට පරිවර්තනය කිරීම", "C. Values පමණක් paste කිරීම", "D. Data link කිරීම"] },
+    { q: "Jan, Feb... series එක පිරවීමට tool එක?", a: "B", opts: ["A. Format Painter", "B. Auto Fill handle", "C. Paste Special", "D. Find and Replace"] },
+    { q: "Find dialog එක open කිරීමට shortcut එක?", a: "C", opts: ["A. Ctrl+G", "B. Ctrl+H", "C. Ctrl+F", "D. Ctrl+D"] },
+    { q: "A සිට Z දක්වා sorting කිරීම හැඳින්වෙන්නේ?", a: "B", opts: ["A. Descending", "B. Ascending", "C. Numerical", "D. Reverse"] },
+    { q: "නව worksheet එකක් එක් කිරීමට?", a: "B", opts: ["A. File > New", "B. Right-click sheet tab > Insert", "C. Data > New Sheet", "D. View > New Window"] },
+    { q: "Range එකක් එකතු කරන function එක?", a: "C", opts: ["A. AVERAGE", "B. COUNT", "C. SUM", "D. MAX"] },
+    { q: "D5=45 විට =IF(D5>=50,'Pass','Fail') ලැබෙන්නේ?", a: "B", opts: ["A. Pass", "B. Fail", "C. 50", "D. 45"] },
+    { q: "Cell එකක් තුළ text lines කිහිපයකට ඉඩ දෙන්නේ?", a: "B", opts: ["A. Merge Cells", "B. Wrap Text", "C. Shrink to Fit", "D. Orientation"] },
+    { q: "Format Painter හි අරමුණ?", a: "B", opts: ["A. Formatting delete කිරීම", "B. එක cell එකකින් තවත් cell එකකට formatting copy කිරීම", "C. Charts paint කිරීම", "D. Font color වෙනස් කිරීම"] },
+    { q: "කාලයත් සමඟ trends සඳහා හොඳම chart එක?", a: "C", opts: ["A. Pie", "B. Column", "C. Line", "D. Bar"] },
+    { q: "Chart එකකට title එකක් එක් කරන්නේ කොහෙන්ද?", a: "B", opts: ["A. Page Layout", "B. Chart Tools > Add Chart Element", "C. Data", "D. Review"] },
+    { q: "සෑම පිටුවකම එකම row titles print කිරීමට?", a: "B", opts: ["A. Print Area", "B. Print Titles", "C. Page Break", "D. Scale to Fit"] },
+    { q: "Spreadsheet එකක් print කිරීමට පෙර පරීක්ෂා කළ යුත්තේ?", a: "B", opts: ["A. Paper size පමණක්", "B. Formulas සහ data නිරවද්‍යතාව", "C. Printer brand පමණක්", "D. Copies පමණක්"] },
+    { q: "Software නොදන්නා පුද්ගලයෙකු සමඟ share කිරීමට format එක?", a: "B", opts: ["A. .xlsx", "B. .txt හෝ .pdf", "C. .exe", "D. .zip"] },
+    { q: "Open spreadsheet files අතර මාරු වීමට?", a: "A", opts: ["A. Alt+Tab", "B. Ctrl+S", "C. Shift+Enter", "D. Ctrl+P"] },
+    { q: "Save As මගින් ඉඩ සලසන්නේ?", a: "B", opts: ["A. එකම ස්ථානය", "B. වෙනත් නමක්, ස්ථානයක් හෝ format එකක්", "C. මුල් එක delete කිරීම", "D. කෙලින්ම print කිරීම"] },
+    { q: "Toolbars display/hide කිරීමට?", a: "B", opts: ["A. File > Options", "B. View > Toolbars", "C. Insert > Toolbars", "D. Data > Toolbars"] },
+    { q: "මුළු worksheet එකම ඉක්මනින් තේරීමට?", a: "B", opts: ["A. පළමු cell එක click කිරීම", "B. Ctrl+A", "C. Shift+Space", "D. Alt+A"] },
+    { q: "අනෙක් ඒවාට බලපෑමක් නොකර row එකක් ඉවත් කිරීමට?", a: "C", opts: ["A. Clear contents", "B. Hide row", "C. Delete row", "D. Merge row"] },
+    { q: "Print කළ විට worksheet එක පෙනෙන ආකාරය බැලීමට?", a: "B", opts: ["A. Page Layout view", "B. Print Preview", "C. Normal view", "D. Formula view"] },
+    { q: "Range එකක කුඩාම අංකය සොයා ගැනීමට?", a: "B", opts: ["A. MAX", "B. MIN", "C. SUM", "D. COUNT"] },
+    { q: "Wrap Text formatting එක කරන්නේ?", a: "C", opts: ["A. Cells merge කිරීම", "B. Text rotate කිරීම", "C. Cell එක තුළ text lines කිහිපයකට ඉඩ දීම", "D. Bold බවට වෙනස් කිරීම"] },
+    { q: "Absolute referencing උදාහරණය?", a: "B", opts: ["A. A1", "B. $A$1", "C. A$1", "D. $A1"] },
+    { q: "මුළු එකක proportions සංසන්දනය සඳහා chart එක?", a: "C", opts: ["A. Line", "B. Column", "C. Pie", "D. Scatter"] },
+    { q: "Page breaks වල අරමුණ?", a: "B", opts: ["A. Data files වලට බෙදීම", "B. Print කරන විට පිටු කොහෙද අවසන් වේද යන්න පාලනය කිරීම", "C. Rows hide කිරීම", "D. Sheet එක ආරක්ෂා කිරීම"] },
+    { q: "Paper size සහ orientation වෙනස් කරන menu එක?", a: "C", opts: ["A. Home", "B. Insert", "C. Page Layout", "D. Data"] },
+    { q: "Auto Fill feature එක?", a: "B", opts: ["A. Data delete කිරීම", "B. Pattern එකක් මත පදනම්ව cells ස්වයංක්‍රීයව පිරවීම", "C. Colors format කිරීම", "D. Charts insert කිරීම"] },
+    { q: "Worksheet එකක් rename කිරීමට?", a: "A", opts: ["A. Right-click tab > Rename", "B. File > Rename", "C. Home > Rename", "D. View > Rename"] },
+    { q: "Range එකක අංක ගණන් කරන්නේ?", a: "B", opts: ["A. SUM", "B. COUNT", "C. AVERAGE", "D. IF"] },
+    { q: "Formulas නොමැතිව values පමණක් paste කිරීමට?", a: "A", opts: ["A. Paste Special > Values", "B. Paste Special > Formats", "C. Paste Special > Formulas", "D. Paste Special > Comments"] },
+    { q: "Default Excel file extension එක?", a: "B", opts: ["A. .txt", "B. .xlsx", "C. .docx", "D. .ppt"] },
+    { q: "Cell එකක් edit කරන අතර entry එක cancel කිරීමට?", a: "B", opts: ["A. Enter", "B. Esc", "C. Tab", "D. Shift"] },
+    { q: "Merge & Center කරන්නේ?", a: "B", opts: ["A. Cell එක බෙදීම", "B. තේරූ cells එකකට ඒකාබද්ධ කර content center කිරීම", "C. Left align", "D. Border එකක් එක් කිරීම"] },
+    { q: "අනවශ්‍ය changes වලින් sheet එක ආරක්ෂා කිරීමට?", a: "B", opts: ["A. Freeze Panes", "B. Protect Sheet", "C. Hide Sheet", "D. Track Changes"] },
+    { q: "නිශ්චිත text එකක් replace කිරීමට dialog එක?", a: "B", opts: ["A. Find", "B. Replace", "C. Go To", "D. Spelling"] },
+    { q: "Print Area setting එකේ අරමුණ?", a: "B", opts: ["A. Printer තේරීම", "B. Print කිරීමට කොටස නිර්ණය කිරීම", "C. Copies සැකසීම", "D. Paper type"] },
+    { q: "A1:A10 හි average සූත්‍රය?", a: "B", opts: ["A. =SUM(A1:A10)", "B. =AVERAGE(A1:A10)", "C. =MEAN(A1:A10)", "D. =TOTAL(A1:A10)"] },
+    { q: "Header & Footer මගින් insert කළ හැක්කේ?", a: "B", opts: ["A. Charts", "B. Page numbers, date, file name", "C. New worksheets", "D. Formulas"] },
+    { q: "වත්මන් spreadsheet එක save කිරීමට shortcut එක?", a: "B", opts: ["A. Ctrl+N", "B. Ctrl+S", "C. Ctrl+O", "D. Ctrl+P"] },
+    { q: "සම්මත chart type එකක් නොවන්නේ?", a: "C", opts: ["A. Line", "B. Pie", "C. Cube", "D. Column"] },
+    { q: "Zoom in කිරීමට ඉක්මන් shortcut එක?", a: "A", opts: ["A. Ctrl + Mouse scroll", "B. Alt + Mouse scroll", "C. Shift + Mouse scroll", "D. Space + Mouse scroll"] },
+    { q: "Template එකක වාසිය?", a: "A", opts: ["A. කලින් සකසන ලද formatting සහ formulas", "B. සැමවිටම හිස්", "C. වෙනස් කළ නොහැක", "D. කුඩා file size එකක්"] }
+];
+    let fullM03 = [];
+    for (let i = 0; i < 50; i++) fullM03.push(rawM03[i % rawM03.length]);
+    EXAM_DB.m03 = { name: "📊 Module 03: Spreadsheets (Excel)", questions: transformQuestionBank(fullM03) };
+
+    // ---------- MODULE 04 PowerPoint ----------
+    const rawM04 = [
+      
+    { q: "Presentation software හි ප්‍රධාන අරමුණ?", a: "C", opts: ["A. Photographs edit කිරීමට", "B. Spreadsheets සෑදීමට", "C. දෘශ්‍ය slideshows නිර්මාණය කර ඉදිරිපත් කිරීමට", "D. Databases කළමනාකරණය කිරීමට"] },
+    { q: "PowerPoint presentations හි පොදු භාවිතයක් නොවන්නේ?", a: "C", opts: ["A. සිසුන්ගේ project presentations", "B. ගුරුවරුන්ට note outlines", "C. Word තුළ දිගු reports ලිවීම", "D. Planning communication"] },
+    { q: "Sample content සහ structure ලබා දී ඉක්මනින් නව presentation එකක් සෑදීමට උපකාරී feature එක?", a: "C", opts: ["A. Design Template", "B. Slide Master", "C. AutoContent Wizard", "D. Animation Scheme"] },
+    { q: "Slide Master භාවිතා කිරීමේ ප්‍රධාන වාසිය?", a: "B", opts: ["A. සියලු slides වලට ස්වයංක්‍රීයව animations එක් කරයි.", "B. සියලු slides පුරා ස්ථාවර design elements සහතික කරයි.", "C. සෑම slide එකකටම hyperlinks insert කරයි.", "D. Presentation එකට narration record කරයි."] },
+    { q: "සෑම slide එකකම එකම ස්ථානයේ company logo එකක් ස්වයංක්‍රීයව තැබීමට insert කළ යුත්තේ:", a: "C", opts: ["A. Notes Master", "B. Handout Master", "C. Slide Master", "D. Title Slide layout"] },
+    { q: "Slide layout එකක සාමාන්‍යයෙන් නොමැති section එක?", a: "D", opts: ["A. Titles", "B. Lists", "C. Charts", "D. Animations"] },
+    { q: "Presentation එකකට ස්ථාවර පෙනුමක් ලබා දෙන කලින් නිර්ණය කළ colors, fonts සහ graphics කට්ටලය:", a: "B", opts: ["A. Animation Scheme", "B. Design Template", "C. Slide Transition", "D. Content Wizard"] },
+    { q: "Design Template සහ AutoContent Wizard අතර ප්‍රධාන වෙනස?", a: "B", opts: ["A. දෙකම sample content ලබා දෙයි.", "B. AutoContent Wizard එක පමණක් sample content ලබා දෙයි.", "C. Design Template එක පමණක් color schemes ලබා දෙයි.", "D. AutoContent Wizard එක user choices වලට ඉඩ නොදෙයි."] },
+    { q: "PowerPoint තුළ text type කිරීම ගැන සත්‍ය ප්‍රකාශය?", a: "C", opts: ["A. Text boxes වල පමණක් type කළ හැක, slides මත කෙලින්ම නොවේ.", "B. Slide එකක කෙලින්ම type කිරීම text boxes වලට වඩා පහසුය.", "C. Slide එකක කෙලින්ම type කළ හැක, නමුත් text boxes වඩා හොඳ පාලනයක් ලබා දෙයි.", "D. ඇතුළත් කළ පසු text format කළ නොහැක."] },
+    { q: "Slide එකකට picture එකක් insert කිරීමට භාවිතා කරන menu එක?", a: "C", opts: ["A. Format", "B. View", "C. Insert", "D. Design"] },
+    { q: "Presentation එකක 'object' එකක් ලෙස සැලකෙන්නේ?", a: "C", opts: ["A. Slide background", "B. Font style", "C. Sound clip", "D. Paragraph spacing"] },
+    { q: "Overlapping objects (images සහ shapes) වල stacking order වෙනස් කිරීමට භාවිතා කරන්නේ:", a: "A", opts: ["A. Bring to Front / Send to Back", "B. Align Center", "C. Group Objects", "D. Distribute Horizontally"] },
+    { q: "Presentation එකක hyperlink එකක් link කළ හැක්කේ:", a: "D", opts: ["A. තවත් slide එකකට", "B. Website URL එකකට", "C. Email address එකකට", "D. ඉහත සියල්ලටම"] },
+    { q: "Action buttons භාවිතා කරන්නේ කුමක් සඳහාද?", a: "B", opts: ["A. Slide layouts වෙනස් කිරීමට", "B. Slide show අතරතුර නිශ්චිත ක්‍රියා trigger කිරීමට", "C. Animation effects apply කිරීමට", "D. Text boxes format කිරීමට"] },
+    { q: "Data trends දෘශ්‍යමය වශයෙන් පෙන්වීමට insert කළ යුතු object type එක?", a: "B", opts: ["A. Video clip", "B. Chart", "C. Sound effect", "D. WordArt"] },
+    { q: "Slide එකක තනි objects වලට motion effects යොදන PowerPoint feature එක?", a: "C", opts: ["A. Slide Transition", "B. Slide Design", "C. Custom Animation", "D. Master Slide"] },
+    { q: "එක slide එකකින් ඊළඟ slide එකට යන විට සිදුවන දෘශ්‍ය effects හැඳින්වෙන්නේ:", a: "B", opts: ["A. Animations", "B. Transitions", "C. Action effects", "D. Build effects"] },
+    { q: "Presentation එකක bulleted list එක එකවර එක ලක්ෂ්‍යයක් ලෙස පෙනීමට යොදනු ලබන්නේ:", a: "B", opts: ["A. Slide transition", "B. Custom animation", "C. Design template", "D. Hyperlink"] },
+    { q: "Rehearse timings හි අරමුණ?", a: "B", opts: ["A. Slide design වෙනස් කිරීමට", "B. සෑම slide එකක්ම කොපමණ කාලයක් පෙන්විය යුතුද යන්න record කිරීමට", "C. Narration insert කිරීමට", "D. Presentation spell-check කිරීමට"] },
+    { q: "Manual intervention නොමැතිව presentation එකක් නැවත නැවත ධාවනය කිරීමට ඉඩ දෙන option එක?", a: "C", opts: ["A. Repeat Presentation", "B. Show Same Presentation", "C. Loop continuously until 'Esc'", "D. AutoPlay once"] },
+    { q: "පහසුවෙන් නැවත සකස් කිරීමට සියලු slides thumbnail ආකාරයෙන් බැලිය හැකි view එක?", a: "B", opts: ["A. Normal View", "B. Slide Sorter View", "C. Slide Show View", "D. Notes Page View"] },
+    { q: "Audience handouts සඳහා එක් පිටුවකට slides කිහිපයක් print කිරීමට තෝරන්නේ:", a: "C", opts: ["A. Notes Pages", "B. Outline View", "C. Handouts (උදා: පිටුවකට slides 3)", "D. Full Page Slides"] },
+    { q: "Print කිරීමට පෙර සැමවිටම කළ යුත්තේ:", a: "B", opts: ["A. Transition effects එක් කිරීම", "B. Spell check ක්‍රියාත්මක කිරීම", "C. Video එකක් insert කිරීම", "D. Animation scheme apply කිරීම"] },
+    { q: "PowerPoint install නොකළ computer එකක presentation එක ධාවනය වන බව සහතික කරන feature එක?", a: "B", opts: ["A. Save as PDF", "B. Package Presentation for CD", "C. Export as Video", "D. Print as Handouts"] },
+    { q: "Presentation එකකදී slides 5-10 පමණක් පෙන්වීමට භාවිතා කරන්නේ:", a: "D", opts: ["A. Custom Slide Show", "B. Hide Slide", "C. Rehearse Timings", "D. Set Up Slide Show → Show slides: from 5 to 10"] },
+    { q: "Printed speaker notes වල පෙනුම පාලනය කරන master එක?", a: "B", opts: ["A. Slide Master", "B. Notes Master", "C. Handout Master", "D. Title Master"] },
+    { q: "Presentation එකේ සියලු titles සඳහා font එක එකවර වෙනස් කිරීමට edit කළ යුත්තේ:", a: "B", opts: ["A. තනි slides", "B. Slide Master", "C. Design Template", "D. Format Painter"] },
+    { q: "සෑම slide එකකම පෙනීමට footer එකක් (date සහ slide number වැනි) තැබිය යුත්තේ කොහේද?", a: "B", opts: ["A. Notes Master තුළ", "B. Slide Master තුළ", "C. සෑම slide එකකම manual වශයෙන්", "D. Handout Master තුළ"] },
+    { q: "Masters ගැන අසත්‍ය ප්‍රකාශය?", a: "C", opts: ["A. Slide Master හි changes සියලු slides වලට බලපායි.", "B. Handout Master print කළ විට handouts පෙනෙන ආකාරය පාලනය කරයි.", "C. Notes Master objects animate කිරීමට භාවිතා කරයි.", "D. Masters design consistency පවත්වා ගැනීමට උපකාරී වේ."] },
+    { q: "නිශ්චිත placeholders සහිත custom layout එකක් සෑදීමට වෙනස් කළ යුත්තේ:", a: "B", opts: ["A. Slide Transition", "B. Slide Master", "C. Design Template", "D. Animation Scheme"] },
+    { q: "ඵලදායී presentation delivery එකේ තීරණාත්මක අංශයක් වන්නේ?", a: "C", opts: ["A. හැකි තරම් animations භාවිතා කිරීම", "B. Slides word-for-word කියවීම", "C. පැහැදිලි visuals සහ කථනයෙන් audience සම්බන්ධ කර ගැනීම", "D. තවත් content ගැලපීමට කුඩා fonts භාවිතා කිරීම"] },
+    { q: "Presentations නිර්මාණය කරන අතරතුර ආරක්ෂිත සහ කාර්යක්ෂම වැඩ පරිසරයක් සහතික කිරීමට කළ යුත්තේ?", a: "B", opts: ["A. Slide Show view එකේ පමණක් වැඩ කිරීම", "B. ක්‍රියාවලින් සන්නිවේදනය කර ආරක්ෂිත වැඩ පිළිවෙත් අනුගමනය කිරීම", "C. වැඩ නිතර save නොකිරීම", "D. Default templates පමණක් භාවිතා කිරීම"] },
+    { q: "Multimedia presentation එකක් නිර්මාණය කිරීමට සාමාන්‍යයෙන් අවශ්‍ය නොවන උපකරණය?", a: "D", opts: ["A. Printer", "B. Scanner", "C. Microphone", "D. Graphing calculator"] },
+    { q: "Presentations මත වැඩ කිරීමේදී file management වැදගත් වන්නේ ඇයි?", a: "B", opts: ["A. එය animations ඉක්මනින් ධාවනය කරයි.", "B. Presentation files පහසුවෙන් සංවිධානය කිරීමට සහ සොයා ගැනීමට උපකාරී වේ.", "C. එය ස්වයංක්‍රීයව transitions එක් කරයි.", "D. එය file size අඩු කරයි."] },
+    { q: "Slides සෑදීමට පෙර presentation එක සැලසුම් කිරීමේ ප්‍රධාන ප්‍රතිලාභය?", a: "B", opts: ["A. Spell-checking මග හැරීමට ඉඩ සලසයි.", "B. Content තර්කානුකූලව ව්‍යුහගත කිරීමට සහ audience අවශ්‍යතා සපුරාලීමට උපකාරී වේ.", "C. එය ස්වයංක්‍රීයව design template එකක් apply කරයි.", "D. එය Slide Master එකක අවශ්‍යතාව ඉවත් කරයි."] },
+    { q: "Slide එකක නිශ්චිත මාර්ගයක් (උදා: වක්‍ර රේඛාවක්) අනුගමනය කිරීමට object එකකට යොදන්නේ:", a: "B", opts: ["A. Emphasis animation", "B. Motion path animation", "C. Exit animation", "D. Transition effect"] },
+    { q: "Rehearsal අතරතුර සෑම slide එකකම කොපමණ කාලයක් ගත කරනවාද යන්න record කිරීමට ඉඩ දෙන option එක?", a: "B", opts: ["A. Set Up Slide Show", "B. Rehearse Timings", "C. Record Slide Show", "D. Custom Animation"] },
+    { q: "නිශ්චිත slide එකකින් (ආරම්භයෙන් නොව) slide show එකක් ආරම්භ කරන්නේ කෙසේද?", a: "B", opts: ["A. සැමවිටම Slide 1 සිට ආරම්භ කළ යුතුය.", "B. Slide එක තෝරා Slide Show view හි 'From Current Slide' click කරන්න.", "C. Handout Master භාවිතා කරන්න.", "D. එම slide එකට පමණක් transition එකක් apply කරන්න."] },
+    { q: "'Hide Slide' feature එකේ අරමුණ?", a: "B", opts: ["A. Slide එක ස්ථිරව delete කිරීමට", "B. Delete නොකර presentation අතරතුර slide එක මග හැරීමට", "C. Normal view හි slide එක අදෘශ්‍යමාන කිරීමට", "D. Slide එකට password එකකින් ආරක්ෂා කිරීමට"] },
+    { q: "Overhead transparencies සෑදීමට හොඳම output format එක?", a: "C", opts: ["A. Handouts", "B. Notes Pages", "C. Transparency film මත print කළ Slide format", "D. Outline View"] },
+    { q: "Computer viruses සහ spyware පිළිබඳ මූලික දැනුම වැදගත් වන්නේ:", a: "B", opts: ["A. එය වඩා හොඳ slides නිර්මාණය කිරීමට උපකාරී වේ.", "B. එය ඔබේ computer එක සහ presentation files malware වලින් ආරක්ෂා කරයි.", "C. එය animation performance වැඩි දියුණු කරයි.", "D. Hyperlinks insert කිරීමට එය අවශ්‍ය වේ."] },
+    { q: "Presentation software භාවිතා කිරීමට පෙර අත්‍යවශ්‍ය කුසලතාව?", a: "B", opts: ["A. උසස් programming", "B. File management (files save කිරීම, සංවිධානය කිරීම, ලබා ගැනීම)", "C. Video editing", "D. Network configuration"] },
+    { q: "'Packaging a presentation' යනුවෙන් ඇතුළත් වන්නේ?", a: "B", opts: ["A. PowerPoint file එක පමණක්", "B. PowerPoint file එක සහ සියලු linked media සහ embedded fonts", "C. Slide thumbnails පමණක්", "D. Printed handout version එකක්"] },
+    { q: "Print කිරීමට පෙර paper size A4 සිට Letter බවට වෙනස් කිරීමට සකසන්නේ:", a: "A", opts: ["A. Slide Setup / Page Setup", "B. Slide Transition", "C. Animation Timing", "D. Design Template"] },
+    { q: "Editing areas නොමැතිව slides අනුක්‍රමයක් ලෙස presentation එක පෙන්වන view එක?", a: "C", opts: ["A. Normal View", "B. Slide Sorter View", "C. Slide Show View", "D. Notes Page View"] },
+    { q: "Maria සියලු slides පුරා ස්ථාවර background, font, color scheme අවශ්‍ය වේ. ඇය භාවිතා කළ යුත්තේ?", a: "A", opts: ["A. Design Template එකක් apply කර Slide Master එක edit කිරීම.", "B. සෑම slide එකක්ම manual වශයෙන් format කිරීම.", "C. AutoContent Wizard එක පමණක් භාවිතා කිරීම.", "D. සෑම slide එකකටම වෙනස් theme එකක් insert කිරීම."] },
+    { q: "John animated charts සහ timed slide advance සමඟ sales data ඉදිරිපත් කිරීමට අවශ්‍ය වේ. කුමන features ද?", a: "B", opts: ["A. Slide Master සහ Notes Master", "B. Custom Animations සහ Rehearse Timings", "C. Hyperlinks සහ Action Buttons", "D. Handout Master සහ Print Preview"] },
+    { q: "Sarah ඇගේ presentation එක PowerPoint නොමැතිව ඕනෑම computer එකක ධාවනය වන ලෙස distribute කිරීමට අවශ්‍ය වේ. ඇය කළ යුත්තේ?", a: "B", opts: ["A. PDF ලෙස save කිරීම", "B. Presentation එක CD සඳහා package කිරීම", "C. Handouts print කිරීම", "D. .pptx file එක email කිරීම"] },
+    { q: "ප්‍රශ්නයක් අසන විට David Slide 5 සිට Slide 12 වෙත යාමට අවශ්‍ය වේ. එයට හැකියාව ලබා දෙන feature එක?", a: "A", opts: ["A. Hyperlink හෝ Action Button", "B. Slide Transition", "C. Hide Slide", "D. Rehearse Timings"] },
+    { q: "Company logo එක නව slides ඇතුළුව සෑම slide එකකම පහළ-දකුණේ පෙනීමට අවශ්‍ය වේ. වඩාත් කාර්යක්ෂම ක්‍රමය?", a: "B", opts: ["A. සෑම slide එකකම logo එක manual වශයෙන් insert කිරීම.", "B. Slide Master එකේ logo එක තැබීම.", "C. Notes Master එකේ logo එක තැබීම.", "D. Print Preview හි header/footer එකක් ලෙස logo එක එක් කිරීම"] }
+];
+    let fullM04 = [];
+    for (let i = 0; i < 50; i++) fullM04.push(rawM04[i % rawM04.length]);
+    EXAM_DB.m04 = { name: "🎭 Module 04: PowerPoint Presentations", questions: transformQuestionBank(fullM04) };
+
+    // ---------- MODULE 05 MS Access (Databases) ----------
+    const rawM05 = [
+      
+    { q: "RDBMS යනුවෙන් අදහස් වන්නේ?", a: "B", opts: ["A. Relational Data Building Management System", "B. Relational Database Management System", "C. Record Database Manipulation System", "D. Relative Data Binding Management Software"] },
+    { q: "පොදු RDBMS එකක් නොවන්නේ?", a: "C", opts: ["A. Microsoft Access", "B. MySQL", "C. PowerPoint", "D. SQLite"] },
+    { q: "Database table එකක row එකක් හැඳින්වෙන්නේ:", a: "B", opts: ["A. Field", "B. Record", "C. Column", "D. Key"] },
+    { q: "Paragraphs කිහිපයක් විය හැකි පුද්ගලයෙකුගේ biography එකක් ගබඩා කිරීමට භාවිතා කළ යුතු data type එක?", a: "C", opts: ["A. Text", "B. Number", "C. Memo", "D. Hyperlink"] },
+    { q: "සෑම නව record එකකටම ස්වයංක්‍රීයව unique number එකක් generate කරන field එක:", a: "B", opts: ["A. Primary Key", "B. AutoNumber", "C. Foreign Key", "D. Index"] },
+    { q: "Validation rule එකක අරමුණ?", a: "B", opts: ["A. Database එක වේගවත් කිරීමට", "B. Field එකකට ඇතුළත් කරන data වර්ගය සීමා කිරීමට", "C. Tables අතර relationships සෑදීමට", "D. Reports print කිරීමට"] },
+    { q: "Table එකක සෑම record එකක්ම uniquely හඳුනා ගන්නා key එක?", a: "C", opts: ["A. Foreign Key", "B. Composite Key", "C. Primary Key", "D. Index Key"] },
+    { q: "Students table එකේ StudentID primary key එකයි. Fees table එකේ StudentID එක:", a: "C", opts: ["A. Primary Key", "B. Composite Key", "C. Foreign Key", "D. Redundant Key"] },
+    { q: "Databases වල බහුලවම දකින relationship type එක?", a: "B", opts: ["A. One-to-One", "B. One-to-Many", "C. Many-to-Many", "D. None-to-None"] },
+    { q: "Form එකක් භාවිතා කරන්නේ කුමක් සඳහාද?", a: "C", opts: ["A. SQL code ලිවීමට", "B. Data print කිරීමට", "C. Data පහසුවෙන් ඇතුළත් කිරීමට සහ බැලීමට", "D. Tables delete කිරීමට"] },
+    { q: "Table එකක ව්‍යුහය වෙනස් කිරීමට ඉඩ දෙන view එක?", a: "B", opts: ["A. Datasheet View", "B. Design View", "C. Form View", "D. Report View"] },
+    { q: "SUM() function එක කරන්නේ කුමක්ද?", a: "C", opts: ["A. Records ගණන් කිරීම", "B. Values වල average ගැනීම", "C. Values එකතු කිරීම", "D. ඉහළම අගය සොයා ගැනීම"] },
+    { q: "Table එකකින් records ඉවත් කිරීමට භාවිතා කරන query type එක?", a: "D", opts: ["A. Select Query", "B. Update Query", "C. Append Query", "D. Delete Query"] },
+    { q: "Query එකක 'not equal to' අදහස් වන operator එක?", a: "B", opts: ["A. =", "B. <>", "C. >", "D. <="] },
+    { q: "Report එකක අරමුණ?", a: "B", opts: ["A. නව data ඇතුළත් කිරීමට", "B. Data format කර print කිරීමට", "C. Tables සෑදීමට", "D. Validation rules ලිවීමට"] },
+    { q: "MS Access හි database object එකක් නොවන්නේ?", a: "B", opts: ["A. Table", "B. Worksheet", "C. Form", "D. Query"] },
+    { q: "'+94-77-1234567' වැනි phone number එකක් ගබඩා කිරීමට හොඳම data type එක?", a: "C", opts: ["A. Number", "B. Currency", "C. Text", "D. AutoNumber"] },
+    { q: "Referential integrity මගින් සහතික කරන්නේ?", a: "B", opts: ["A. සියලු records unique බව", "B. තවත් table එකකට link වී ඇති record එකක් delete කළ නොහැකි බව", "C. Data ස්වයංක්‍රීයව backup වන බව", "D. Reports නිවැරදිව print වන බව"] },
+    { q: "Student කෙනෙකු ID එකෙන් ඉක්මනින් සොයා ගැනීමට භාවිතා කරන tool එක?", a: "D", opts: ["A. Report", "B. Form Filter", "C. Relationship", "D. Primary Key"] },
+    { q: "Database එකක් සෑදීමේ පළමු පියවර?", a: "B", opts: ["A. Report එකක් print කිරීම", "B. Tables සහ relationships නිර්මාණය කිරීම", "C. Data ඇතුළත් කිරීම", "D. Queries සෑදීම"] },
+    { q: "මුදල් අගයන් ගබඩා කිරීමට භාවිතා කරන data type එක?", a: "B", opts: ["A. Number", "B. Currency", "C. Text", "D. Date/Time"] },
+    { q: "One-to-many relationship එකක් සාදන්නේ කෙසේද?", a: "B", opts: ["A. Primary keys දෙකක් link කිරීම", "B. Primary key එකක් foreign key එකකට link කිරීම", "C. Table එකක් පමණක් භාවිතා කිරීම", "D. සියලු foreign keys delete කිරීම"] },
+    { q: "Report එකක aggregate function එකක් භාවිතා කරන්නේ කුමක් සඳහාද?", a: "B", opts: ["A. Headers වර්ණ ගැන්වීමට", "B. Grouped data මත ගණනය කිරීම් සිදු කිරීමට", "C. නව tables සෑදීමට", "D. Data import කිරීමට"] },
+    { q: "අවසාන ක්‍රියාව reverse කරන command එක?", a: "B", opts: ["A. Save", "B. Undo", "C. Delete", "D. Refresh"] },
+    { q: "Form View හි අවසාන record එකට යන button එක?", a: "D", opts: ["A. First Record", "B. Previous Record", "C. Next Record", "D. Last Record"] },
+    { q: "Field එකක් index කිරීමේ අරමුණ?", a: "A", opts: ["A. Searches වේගවත් කිරීමට", "B. එහි data type වෙනස් කිරීමට", "C. Users වෙතින් සැඟවීමට", "D. Bold ලෙස print කිරීමට"] },
+    { q: "නිශ්චිත නිර්ණායක සපුරාලන records තාවකාලිකව පමණක් පෙන්වීමට ඉඩ දෙන feature එක?", a: "C", opts: ["A. Report", "B. Query", "C. Filter", "D. Relationship"] },
+    { q: "2000 න් පසු උපන් සියලු සිසුන් බැලීමට භාවිතා කරන query criterion එක?", a: "A", opts: ["A. DOB > 2000", "B. DOB < 2000", "C. DOB = 2000", "D. DOB >= 2000"] },
+    { q: "Query එකක calculated field එකක් යනු?", a: "B", opts: ["A. Images ගබඩා කරන field එකක්", "B. සූත්‍රයක ප්‍රතිඵලය පෙන්වන field එකක්", "C. Primary key එකක්", "D. Excel වෙතින් import කළ field එකක්"] },
+    { q: "Table එකක් හෝ query එකක් මත පදනම් විය හැකි object එක?", a: "C", opts: ["A. Form පමණක්", "B. Report පමණක්", "C. Form සහ Report දෙකම", "D. කිසිවක් නොවේ"] },
+    { q: "Report එකක් print කිරීමට paper size වෙනස් කිරීමට භාවිතා කරන්නේ:", a: "B", opts: ["A. Design View", "B. Print Preview", "C. Datasheet View", "D. SQL View"] },
+    { q: "COUNT() function එක return කරන්නේ?", a: "C", opts: ["A. Numeric values වල එකතුව", "B. Average අගය", "C. Records ගණන", "D. මුල්ම date එක"] },
+    { q: "'Age' field එකක් සඳහා වලංගු validation rule එක?", a: "A", opts: ["A. \">=18\"", "B. \"John\"", "C. \"Yes/No\"", "D. \"12/31/2023\""] },
+    { q: "Query එකක 'Hide' option එකේ අරමුණ?", a: "B", opts: ["A. Field එක delete කිරීමට", "B. Field එක criteria වල භාවිතා කර results හි නොපෙන්වීමට", "C. Data encrypt කිරීමට", "D. Data type වෙනස් කිරීමට"] },
+    { q: "'Sort Ascending' button එක අඩංගු toolbar එක?", a: "D", opts: ["A. Formatting Toolbar", "B. Database Toolbar", "C. Table Toolbar", "D. Query Toolbar"] },
+    { q: "Backup එකක් යනු?", a: "A", opts: ["A. ආරක්ෂාව සඳහා වෙන වශයෙන් ගබඩා කළ data copy එකක්", "B. Query වර්ගයක්", "C. Validation rule එකක්", "D. Form control එකක්"] },
+    { q: "Report එකක් print කළ විට පෙනෙන ආකාරය බැලිය හැකි view එක?", a: "C", opts: ["A. Design View", "B. Layout View", "C. Print Preview", "D. SQL View"] },
+    { q: "Access database එකක photo එකක් ගබඩා කිරීමට භාවිතා කරන data type එක?", a: "B", opts: ["A. Text", "B. OLE Object", "C. Number", "D. Memo"] },
+    { q: "'Cascade Delete' option එක කරන්නේ?", a: "B", opts: ["A. සියලු deletions වළක්වයි", "B. අනෙක් tables වල අදාළ records ස්වයංක්‍රීයව delete කරයි", "C. Delete කිරීමට පෙර database එක backup කරයි", "D. Delete කළ records සැඟවයි"] },
+    { q: "සරල form එකක් ඉක්මනින් සෑදීමට උපකාරී වන wizard එක?", a: "B", opts: ["A. Table Wizard", "B. Form Wizard", "C. Query Wizard", "D. Report Wizard"] },
+    { q: "MS Access හි Text field එකක උපරිම characters ගණන?", a: "A", opts: ["A. 255", "B. 1000", "C. 50", "D. සීමාවක් නැත"] },
+    { q: "Help window එක open කරන key combination එක?", a: "B", opts: ["A. Ctrl+C", "B. F1", "C. Alt+F4", "D. Ctrl+S"] },
+    { q: "Field එකකට 'Required' property එක කරන්නේ?", a: "B", opts: ["A. එය primary key බවට පත් කරයි", "B. User වෙතින් අගයක් ඇතුළත් කිරීමට බල කරයි", "C. Field එක සැඟවයි", "D. එය uppercase බවට පරිවර්තනය කරයි"] },
+    { q: "Junction table එකක් අවශ්‍ය වන relationship type එක?", a: "C", opts: ["A. One-to-One", "B. One-to-Many", "C. Many-to-Many", "D. Foreign-to-Primary"] },
+    { q: "Query එකක 'Group By' clause එකේ අරමුණ?", a: "B", opts: ["A. Records sort කිරීමට", "B. Field එකක එකම අගය සහිත records ඒකාබද්ධ කිරීමට", "C. Duplicates delete කිරීමට", "D. Data import කිරීමට"] },
+    { q: "'Import' command එක අඩංගු menu එක?", a: "A", opts: ["A. File", "B. Edit", "C. View", "D. Tools"] },
+    { q: "Macro එකක් යනු?", a: "B", opts: ["A. Table වර්ගයක්", "B. ස්වයංක්‍රීය ක්‍රියා මාලාවක්", "C. Validation rule එකක්", "D. Report header එකක්"] },
+    { q: "SQL commands කෙලින්ම ලිවිය හැකි view එක?", a: "C", opts: ["A. Design View", "B. Datasheet View", "C. SQL View", "D. Form View"] },
+    { q: "'Zoom' feature එක උපකාරී වන්නේ?", a: "B", opts: ["A. විශාල text print කිරීමට", "B. Field එකක වැඩි විස්තර බැලීමට", "C. Relationships සෑදීමට", "D. Data backup කිරීමට"] },
+    { q: "පාසල් database එකක 'Students' table එකට link වන foreign key එකක් බොහෝ විට අඩංගු වන table එක?", a: "D", opts: ["A. Teachers", "B. Classrooms", "C. Subjects", "D. ExamResults"] }
+];
+    let fullM05 = [];
+    for (let i = 0; i < 50; i++) fullM05.push(rawM05[i % rawM05.length]);
+    EXAM_DB.m05 = { name: "🗄️ Module 05: MS Access (Databases)", questions: transformQuestionBank(fullM05) };
+
+    // ---------- MODULE 06 Networking ----------
+    const rawNet = [
+      
+    { q: "IPv4 address එකක සම්මත ප්‍රමාණය (bits වලින්)?", a: "D", opts: ["A. 16 Bits", "B. 64 Bits", "C. 128 Bits", "D. 32 Bits"] },
+    { q: "IPv6 address එකක ප්‍රමාණය?", a: "C", opts: ["A. 32 Bits", "B. 64 Bits", "C. 128 Bits", "D. 256 Bits"] },
+    { q: "පහත සඳහන් ඒවායින් වලංගු IPv4 address එක?", a: "D", opts: ["A. 258.200.128.123", "B. 300.142.210.64", "C. 192.168.1.256", "D. 172.16.32.1"] },
+    { q: "Local networking පරීක්ෂා කිරීමට භාවිතා කරන loopback address (IPv4) එක:", a: "B", opts: ["A. 0.0.0.0", "B. 127.0.0.1", "C. 255.255.255.255", "D. 0.255.255.255"] },
+    { q: "RJ-45 connector එකක pins කීයක් තිබේද?", a: "C", opts: ["A. දෙකක්", "B. හතරක්", "C. අටක්", "D. දහයක්"] },
+    { q: "සියලු devices මධ්‍යම device එකකට (switch/hub) සම්බන්ධ කරන network topology එක?", a: "C", opts: ["A. Bus", "B. Ring", "C. Star", "D. Mesh"] },
+    { q: "Centralized management සහ පහසු troubleshooting නිසා විශාල ව්‍යාපාර සඳහා සාමාන්‍යයෙන් හොඳම topology එක?", a: "C", opts: ["A. Local area", "B. Hierarchical", "C. Star", "D. Ring"] },
+    { q: "'ping' command එක නිවැරදිව අර්ථ දක්වන ප්‍රකාශය?", a: "B", opts: ["A. Ping මගින් packet loss සාරාංශ කරයි", "B. Ping මගින් source සහ destination IP end points අතර port level connectivity සහ round-trip delay පරීක්ෂා කරයි", "C. Ping යනු Packet Internet Generator", "D. Ping මගින් RARP protocol සක්‍රීය කරයි"] },
+    { q: "Internet එකට සම්බන්ධ computer එකක් සතු විය යුතුයි:", a: "A", opts: ["A. unique IP address එකක්", "B. IBM PC එකක් විය යුතුයි", "C. modem connection එකක් තිබිය යුතුයි", "D. internet compatible විය යුතුයි"] },
+    { q: "Physical network topology වර්ගයක් නොවන්නේ?", a: "C", opts: ["A. Ring", "B. Bus", "C. Peer to Peer", "D. Star"] },
+    { q: "Star network එකක සියලු data/information ගමන් කරන්නේ මධ්‍යම device එකක් හරහායි. එම device එක සාමාන්‍යයෙන්:", a: "B", opts: ["A. Router", "B. Switch/Hub", "C. Repeater", "D. Bridge"] },
+    { q: "Class C IP address එකක default subnet mask එක?", a: "C", opts: ["A. 255.0.0.0", "B. 255.255.0.0", "C. 255.255.255.0", "D. 255.255.255.255"] },
+    { q: "Network එකක devices වලට ස්වයංක්‍රීයව IP addresses assign කරන protocol එක?", a: "C", opts: ["A. DNS", "B. HTTP", "C. DHCP", "D. ARP"] },
+    { q: "MAC address යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Media Access Control", "B. Memory Address Code", "C. Main Access Channel", "D. Media Allocation Controller"] },
+    { q: "Logical addressing (IP) සහ routing සඳහා වගකිව යුතු OSI layer එක?", a: "B", opts: ["A. Data Link Layer", "B. Network Layer", "C. Transport Layer", "D. Session Layer"] },
+    { q: "Layer 2 (Data Link) හි ක්‍රියාත්මක වන අතර MAC addresses මත පදනම්ව frames forward කරන device එක?", a: "C", opts: ["A. Router", "B. Hub", "C. Switch", "D. Gateway"] },
+    { q: "විවිධ networks සම්බන්ධ කර IP addresses මත පදනම්ව packets route කරන device එක?", a: "C", opts: ["A. Switch", "B. Bridge", "C. Router", "D. Repeater"] },
+    { q: "Network devices වෙත secure remote command-line access සඳහා භාවිතා කරන protocol එක?", a: "B", opts: ["A. Telnet", "B. SSH", "C. FTP", "D. SNMP"] },
+    { q: "HTTP සඳහා well-known TCP port number එක?", a: "C", opts: ["A. 21", "B. 25", "C. 80", "D. 443"] },
+    { q: "HTTPS සඳහා default port number එක?", a: "B", opts: ["A. 80", "B. 443", "C. 8080", "D. 53"] },
+    { q: "Switch එකක් නොමැතිව සමාන devices දෙකක් (PC to PC) කෙලින්ම සම්බන්ධ කිරීමට භාවිතා කරන cable වර්ගය?", a: "B", opts: ["A. Straight-through cable", "B. Crossover cable", "C. Rollover cable", "D. Fiber optic"] },
+    { q: "Cat5e Ethernet cabling හි උපරිම data rate එක?", a: "B", opts: ["A. 100 Mbps", "B. 1 Gbps", "C. 10 Gbps", "D. 100 Mbps full duplex පමණක්"] },
+    { q: "2.4 GHz සහ 5 GHz දෙකෙහිම ක්‍රියාත්මක වන අතර ඉහළ throughput සඳහා බහුලව deploy කර ඇති Wi-Fi standard එක?", a: "C", opts: ["A. 802.11b", "B. 802.11g", "C. 802.11ac", "D. 802.11a"] },
+    { q: "DNS යනුවෙන් අදහස් වන්නේ?", a: "C", opts: ["A. Domain Number System", "B. Data Name Service", "C. Domain Name System", "D. Dynamic Network Service"] },
+    { q: "Windows හි IP configuration විස්තර පෙන්වීමට භාවිතා කරන command එක?", a: "B", opts: ["A. netstat", "B. ipconfig", "C. nslookup", "D. tracert"] },
+    { q: "රටක් හෝ මහාද්වීපයක් වැනි විශාල භූගෝලීය ප්‍රදේශයක් පුරා විහිදෙන network වර්ගය?", a: "C", opts: ["A. LAN", "B. MAN", "C. WAN", "D. PAN"] },
+    { q: "NAT (Network Address Translation) හි ප්‍රධාන අරමුණ?", a: "B", opts: ["A. Data encrypt කිරීම", "B. Private IPs public IPs බවට translate කිරීම", "C. Packets filter කිරීම", "D. MAC addresses assign කිරීම"] },
+    { q: "Connection-oriented වන අතර delivery සහතික කරන transport layer protocol එක?", a: "B", opts: ["A. UDP", "B. TCP", "C. ICMP", "D. ARP"] },
+    { q: "Connectionless වන අතර real-time streaming හෝ DNS queries සඳහා භාවිතා කරන protocol එක?", a: "B", opts: ["A. TCP", "B. UDP", "C. HTTP", "D. SMTP"] },
+    { q: "පහත සඳහන් ඒවායින් private IP address range එකක් (RFC 1918)?", a: "D", opts: ["A. 8.8.8.0/24", "B. 172.32.0.0/16", "C. 10.0.0.0/10", "D. 192.168.1.0/24"] },
+    { q: "ARP (Address Resolution Protocol) හි කාර්යය?", a: "A", opts: ["A. IP address එක MAC address එකට resolve කිරීම", "B. Domain names IP බවට resolve කිරීම", "C. IP addresses assign කිරීම", "D. Encryption ලබා දීම"] },
+    { q: "Incoming traffic (ලැබෙන port එක හැර) සියලු ports වෙත broadcast කරන network device එක?", a: "C", opts: ["A. Switch", "B. Router", "C. Hub", "D. Bridge"] },
+    { q: "Gigabit Ethernet සඳහා බහුලව භාවිතා කරන fiber optic Ethernet standard එක?", a: "B", opts: ["A. 10BASE-T", "B. 1000BASE-SX", "C. 10GBASE-T", "D. 100BASE-FX"] },
+    { q: "Ring topology එකක devices සම්බන්ධ කර ඇත්තේ:", a: "A", opts: ["A. සංවෘත loop එකක", "B. මධ්‍යම hub සැකැස්මක", "C. Linear bus එකක", "D. Tree structure එකක"] },
+    { q: "Internet එක හොඳම විස්තර කරන්නේ:", a: "B", opts: ["A. තනි private network එකක්", "B. විවිධ networks වල විශාල එකතුවක්", "C. Local area networks පමණක්", "D. Peer to peer network පමණක්"] },
+    { q: "Default gateway එකේ භූමිකාව?", a: "B", opts: ["A. Web content filter කිරීම", "B. විවිධ subnets අතර සන්නිවේදනය සක්‍රීය කිරීම", "C. IP addresses assign කිරීම", "D. Collisions හඳුනා ගැනීම"] },
+    { q: "Connectivity පරීක්ෂා කිරීමට සහ round-trip time මැනීමට භාවිතා කරන command එක?", a: "B", opts: ["A. tracert", "B. ping", "C. arp", "D. nbtstat"] },
+    { q: "Client එකකින් mail server එකකට email යැවීමට භාවිතා කරන protocol එක?", a: "C", opts: ["A. POP3", "B. IMAP", "C. SMTP", "D. HTTP"] },
+    { q: "IP packet එකක TTL (Time to Live) field එක වළක්වන්නේ:", a: "B", opts: ["A. Packet fragmentation", "B. Routing loops", "C. Data corruption", "D. Collision"] },
+    { q: "Straight-through Cable එකක් සඳහා වඩාත් සුදුසු අර්ථ දැක්වීම?", a: "A", opts: ["A. Wire pairs හතරක් එක් එක් කෙළවරේ එකම pin එකට සම්බන්ධ වේ", "B. Computer එකක් computer එකකට කෙලින්ම සම්බන්ධ කරයි", "C. Wire pairs හතරක් twist නොකළ", "D. Twist නොකළ cable එකක්"] },
+    { q: "UTP හරහා 100BASE-TX (Fast Ethernet) සඳහා උපරිම segment length එක?", a: "B", opts: ["A. මීටර් 50", "B. මීටර් 100", "C. මීටර් 185", "D. මීටර් 500"] },
+    { q: "මධ්‍යම device එකේ single point of failure එකක් ඇති topology එක?", a: "C", opts: ["A. Mesh", "B. Ring", "C. Star", "D. Bus"] },
+    { q: "Network devices අතර clocks synchronize කිරීමට භාවිතා කරන protocol එක?", a: "A", opts: ["A. NTP", "B. SNMP", "C. LDAP", "D. FTP"] },
+    { q: "DHCP fail වූ විට ස්වයංක්‍රීයව assign වන IP address range එක (APIPA)?", a: "C", opts: ["A. 192.168.0.0/16", "B. 10.0.0.0/8", "C. 169.254.0.0/16", "D. 172.16.0.0/12"] },
+    { q: "Wi-Fi networks සඳහා දැනට වඩාත්ම ආරක්ෂිත ලෙස සැලකෙන wireless security protocol එක?", a: "D", opts: ["A. WEP", "B. WPA", "C. WPA2", "D. WPA3"] },
+    { q: "Data compression, encryption සහ translation සඳහා වගකිව යුතු OSI layer එක?", a: "B", opts: ["A. Application layer", "B. Presentation layer", "C. Session layer", "D. Transport layer"] },
+    { q: "VLAN යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Virtual Local Area Network", "B. Very Large Access Network", "C. Virtual Link Aggregation Node", "D. Variable LAN"] },
+    { q: "පහත සඳහන් ඒවායින් වලංගු MAC address එක?", a: "B", opts: ["A. 192.168.1.1", "B. 00:1A:2B:3C:4D:5E", "C. GG:HH:II:JJ:KK:LL", "D. 127.0.0.1"] },
+    { q: "'traceroute' (tracert) command එකෙන් හෙළි වන්නේ?", a: "B", opts: ["A. Packet loss ප්‍රතිශතය පමණක්", "B. Destination එකට ළඟා වීමට packets ගන්නා මාර්ගය (hops)", "C. Destination හි MAC address", "D. එක් එක් link හි bandwidth"] },
+    { q: "Ethernet standards (IEEE 802.3) නිර්වචනය කර නඩත්තු කරන සංවිධානය?", a: "C", opts: ["A. ISO", "B. IETF", "C. IEEE", "D. ANSI"] }
+];
+    let fullNet = [];
+    for (let i = 0; i < 50; i++) fullNet.push(rawNet[i % rawNet.length]);
+    EXAM_DB.networking = { name: "🌐 Module 06: Networking Theory", questions: transformQuestionBank(fullNet) };
+
+    // ---------- MODULE 07 Adobe Photoshop ----------
+    const rawPs = [
+    { q: "Adobe Photoshop හි native file format එක?", a: "B", opts: ["A. .bmp", "B. .psd", "C. .jpeg", "D. .png"] },
+    { q: "Bitmap image එකක් ලෙසද හැඳින්වෙන්නේ:", a: "D", opts: ["A. Vector Images", "B. Picture", "C. Photo", "D. Raster Images"] },
+    { q: "මුද්‍රණය සඳහා (ink-based) ප්‍රධාන වශයෙන් භාවිතා කරන color model එක?", a: "B", opts: ["A. RGB", "B. CMYK", "C. HSL", "D. LAB"] },
+    { q: "CMYK color model එකේ 'K' අකුරින් නියෝජනය කරන්නේ?", a: "C", opts: ["A. Red", "B. Green", "C. Black", "D. Yellow"] },
+    { q: "Image එකක pixels ගණන වැඩි වන විට, image quality එක:", a: "B", opts: ["A. නරක අතට හැරේ", "B. වඩා හොඳ වේ", "C. කුඩා වේ", "D. අඩු වේ"] },
+    { q: "Layer එකක එක් ප්‍රදේශයක් එම layer එකේම තවත් ප්‍රදේශයකට copy කිරීමට ඉඩ දෙන tool එක?", a: "C", opts: ["A. Marquee", "B. Gradient", "C. Clone Stamp", "D. Magic Wand"] },
+    { q: "පොදු image/graphic file format එකක් නොවන්නේ?", a: "D", opts: ["A. PNG", "B. GIF", "C. BMP", "D. GUI"] },
+    { q: "Vector graphics සමන්විත වන්නේ:", a: "B", opts: ["A. Pixels වලින්", "B. Paths (ගණිතමය curves) වලින්", "C. Palette entries වලින්", "D. Halftone dots වලින්"] },
+    { q: "එක click එකකින් සමාන වර්ණ ප්‍රදේශ තෝරන Photoshop tool එක?", a: "B", opts: ["A. Lasso Tool", "B. Magic Wand Tool", "C. Pen Tool", "D. Crop Tool"] },
+    { q: "Photoshop හි Brush Tool එක සඳහා keyboard shortcut එක?", a: "A", opts: ["A. B", "B. P", "C. M", "D. L"] },
+    { q: "Selected layer එකක්, selected pixels හෝ guide එකක් canvas එකේ චලනය කිරීමට භාවිතා කරන Photoshop tool එක?", a: "A", opts: ["A. Move Tool", "B. Hand Tool", "C. Zoom Tool", "D. Rotate View Tool"] },
+    { q: "Layers panel එකේ 'Opacity' setting එකෙන් පාලනය වන්නේ?", a: "B", opts: ["A. Pixels වල brightness", "B. Layer එකේ transparency මට්ටම", "C. Saturation", "D. Contrast"] },
+    { q: "Transparent background සහ lossless compression සහාය දක්වන file format එක?", a: "C", opts: ["A. JPEG", "B. GIF", "C. PNG-24", "D. BMP"] },
+    { q: "Photoshop හි active selection එකක් deselect කිරීමට shortcut එක:", a: "B", opts: ["A. Ctrl+A (Cmd+A)", "B. Ctrl+D (Cmd+D)", "C. Ctrl+Shift+D", "D. Ctrl+Z"] },
+    { q: "Precise paths සහ vector shapes සෑදීමට භාවිතා කරන tool එක?", a: "A", opts: ["A. Pen Tool", "B. Paint Bucket", "C. Eraser", "D. Smudge Tool"] },
+    { q: "'Layer mask' එකක් සහ layer එකක් erase කිරීම අතර ප්‍රධාන වෙනස?", a: "B", opts: ["A. Mask එක ස්ථිරයි", "B. Mask එක non-destructive එකක්", "C. Erasing සැමවිටම ප්‍රතිවර්තනය කළ හැක", "D. Mask එක resolution වෙනස් කරයි"] },
+    { q: "Image එකක් මත drag කිරීමෙන් rectangular හෝ elliptical selections සෑදීමට ඉඩ දෙන tool එක?", a: "B", opts: ["A. Lasso Tool", "B. Marquee Tool", "C. Quick Selection Tool", "D. Pen Tool"] },
+    { q: "Object එකක් වටා freehand selections අඳින්නට භාවිතා කරන tool එක?", a: "C", opts: ["A. Magic Wand Tool", "B. Crop Tool", "C. Lasso Tool", "D. Eyedropper Tool"] },
+    { q: "Digital imaging හි 'DPI' යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Dots Per Inch", "B. Depth Per Image", "C. Display Pixel Index", "D. Digital Print Interface"] },
+    { q: "Brush strokes භාවිතා කරන අතර ආසන්න සමාන pixels වෙත selection එක ස්වයංක්‍රීයව විහිදුවන selection tool එක?", a: "A", opts: ["A. Quick Selection Tool", "B. Rectangular Marquee Tool", "C. Polygonal Lasso Tool", "D. Patch Tool"] },
+    { q: "ඔබ තෝරන source point එකකින් sampled pixels වලින් paint කර අඩුපාඩු නිවැරදි කරන tool එක?", a: "B", opts: ["A. Spot Healing Brush Tool", "B. Healing Brush Tool", "C. Patch Tool", "D. Clone Stamp Tool"] },
+    { q: "Selected ප්‍රදේශයක් අවට pixels වල texture එකෙන් replace කර නිවැරදි කරන tool එක?", a: "C", opts: ["A. Healing Brush Tool", "B. Magic Eraser Tool", "C. Patch Tool", "D. Smudge Tool"] },
+    { q: "Web භාවිතය සඳහා Photoshop හි නව documents සඳහා default color mode එක?", a: "C", opts: ["A. CMYK", "B. Grayscale", "C. RGB", "D. Duotone"] },
+    { q: "කැපුණු image එකක් සෘජු කිරීමට හෝ perspective එකකින් crop කිරීමට භාවිතා කරන tool එක?", a: "B", opts: ["A. Crop Tool (සම්මත)", "B. Perspective Crop Tool", "C. Slice Tool", "D. Ruler Tool"] },
+    { q: "Layer එකකින් pixels ඉවත් කර පහළින් ඇති transparency එක පෙන්වන tool එක?", a: "A", opts: ["A. Eraser Tool", "B. Paint Bucket Tool", "C. Dodge Tool", "D. Sponge Tool"] },
+    { q: "ඔබ click හෝ drag කරන ප්‍රදේශයේ වර්ණයට සමාන pixels ඉවත් කරන eraser tool එක?", a: "D", opts: ["A. Background Eraser Tool", "B. Eraser Tool", "C. Paint Bucket Tool", "D. Magic Eraser Tool"] },
+    { q: "Selected ප්‍රදේශයක් foreground color, background color හෝ pattern එකකින් පුරවන tool එක?", a: "B", opts: ["A. Gradient Tool", "B. Paint Bucket Tool", "C. Brush Tool", "D. Color Replacement Tool"] },
+    { q: "'Spot Healing Brush Tool' එකේ කාර්යය?", a: "B", opts: ["A. නිශ්චිත pixels clone කිරීම", "B. Blemishes හෝ කුඩා අඩුපාඩු ඉවත් කිරීම", "C. Brush hardness වෙනස් කිරීම", "D. Gradient apply කිරීම"] },
+    { q: "Photoshop හි foreground සහ background colors අතර මාරු වීමට keyboard shortcut එක?", a: "A", opts: ["A. X", "B. D", "C. F", "D. Shift+X"] },
+    { q: "'Burn Tool' එක කරන්නේ කුමක්ද?", a: "B", opts: ["A. ප්‍රදේශ lighten කිරීම", "B. ප්‍රදේශ darken කිරීම", "C. වර්ණ saturate කිරීම", "D. Edges blur කිරීම"] },
+    { q: "Text layers සඳහා font, size, leading වැනි character formatting කළමනාකරණය කරන panel එක?", a: "B", opts: ["A. Paragraph panel", "B. Character panel", "C. Properties panel", "D. Layers panel"] },
+    { q: "High-quality print images (magazines, brochures) සඳහා නිර්දේශිත resolution එක?", a: "C", opts: ["A. 72 ppi", "B. 150 ppi", "C. 300 ppi", "D. 600 ppi"] },
+    { q: "Selected area එකක් හෝ layer එකක් transform කිරීමට (scale, rotate, skew) ඉඩ දෙන command එක?", a: "A", opts: ["A. Free Transform", "B. Image Size", "C. Canvas Size", "D. Content-Aware Scale"] },
+    { q: "අළු පැහැ 256ක් දක්වා භාවිතා කරන අතර black-and-white printing සඳහා සුදුසු color mode එක?", a: "C", opts: ["A. RGB", "B. CMYK", "C. Grayscale", "D. Indexed Color"] },
+    { q: "'Red Eye Tool' එක භාවිතා කරන්නේ කුමක් සඳහාද?", a: "B", opts: ["A. රතු වර්ණ වැඩි කිරීමට", "B. Flash photos වල red-eye effect ඉවත් කිරීමට", "C. ඇස් වර්ණය රතු කිරීමට", "D. රතු pixels හඳුනා ගැනීමට"] },
+    { q: "පහත සඳහන් ඒවායින් Photoshop හි vector drawing tool එක?", a: "B", opts: ["A. Brush Tool", "B. Pen Tool", "C. Eraser Tool", "D. Gradient Tool"] },
+    { q: "Image format එකක් ලෙස 'GIF' යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Graphic Interchange Format", "B. Graphics Image File", "C. General Image Framework", "D. Global Index Format"] },
+    { q: "වර්ණ දෙකක් හෝ වැඩි ගණනක් අතර gradual transition එකක් සාදන tool එක?", a: "C", opts: ["A. Paint Bucket Tool", "B. Blur Tool", "C. Gradient Tool", "D. Dodge Tool"] },
+    { q: "මුල් layers ඉවත් නොකර සියලු දෘශ්‍යමාන layers එක නව layer එකකට merge කිරීමට shortcut එක?", a: "B", opts: ["A. Ctrl+Shift+E (Cmd+Shift+E)", "B. Ctrl+Alt+Shift+E (Cmd+Opt+Shift+E)", "C. Ctrl+E (Cmd+E)", "D. Ctrl+G (Cmd+G)"] },
+    { q: "Image එකකින් color sample කර නව foreground color එකක් සැකසීමට භාවිතා කරන tool එක?", a: "B", opts: ["A. Color Sampler", "B. Eyedropper Tool", "C. Measure Tool", "D. Gradient"] },
+    { q: "'Layer Comps' හි අරමුණ?", a: "B", opts: ["A. Layers ඒකාබද්ධ කිරීම", "B. Layers වල visibility/position states වෙනස් ලෙස save කිරීම", "C. Layers files ලෙස export කිරීම", "D. Image flatten කිරීම"] },
+    { q: "Finger-smudging paint වගේ stroke එකක් ඔස්සේ color එක තල්ලු කර pixels blend කරන tool එක?", a: "A", opts: ["A. Smudge Tool", "B. Sharpen Tool", "C. Sponge Tool", "D. Patch Tool"] },
+    { q: "Paint කිරීමෙන් ප්‍රදේශයක් lighten කරන අතර Burn Tool එකේ ප්‍රතිවිරුද්ධය වන tool එක?", a: "B", opts: ["A. Sponge Tool", "B. Dodge Tool", "C. Sharpen Tool", "D. Blur Tool"] },
+    { q: "'Crop Tool' හි 'Delete Cropped Pixels' unchecked කර ඇති විට:", a: "B", opts: ["A. කැපූ ප්‍රදේශය ස්ථිරව delete කරයි", "B. කැපූ ප්‍රදේශය nondestructively සඟවයි", "C. Image එක scale up කරයි", "D. Canvas size වැඩි කරයි"] },
+    { q: "Paint කිරීමෙන් ප්‍රදේශයක color saturation වැඩි හෝ අඩු කරන tool එක?", a: "C", opts: ["A. Dodge Tool", "B. Burn Tool", "C. Sponge Tool", "D. Smudge Tool"] },
+    { q: "Selection එකක 'Feather' කිරීමෙන් සිදුවන්නේ?", a: "B", opts: ["A. Edges තියුණු කරයි", "B. Edge transition එක soft හෝ blur කරයි", "C. Selection size විහිදුවයි", "D. Selection invert කරයි"] },
+    { q: "Image එකක් window එකට වඩා zoom කර ඇති විට image එකේ pan කිරීමට භාවිතා කරන tool එක?", a: "A", opts: ["A. Hand Tool", "B. Move Tool", "C. Zoom Tool", "D. Navigator Tool"] },
+    { q: "'Content-Aware Fill' feature එක භාවිතා කරන්නේ:", a: "B", opts: ["A. Selection එක pattern එකකින් පිරවීමට", "B. අවට pixels මත පදනම්ව selection එක බුද්ධිමත්ව පිරවීමට", "C. Foreground color එකෙන් පිරවීමට", "D. Noise එක් කිරීමට"] },
+    { q: "Web images සඳහා නිර්දේශිත resolution එක?", a: "A", opts: ["A. 72 ppi", "B. 150 ppi", "C. 300 ppi", "D. 600 ppi"] },
+    { q: "Click හෝ drag කිරීමෙන් image එකේ magnification level එක වෙනස් කරන tool එක?", a: "D", opts: ["A. Hand Tool", "B. Move Tool", "C. Rotate View Tool", "D. Zoom Tool"] }
+];
+    let fullPs = [];
+    for (let i = 0; i < 50; i++) fullPs.push(rawPs[i % rawPs.length]);
+    EXAM_DB.photoshop = { name: "🎨 Module 07: Adobe Photoshop", questions: transformQuestionBank(fullPs) };
+
+    // ---------- MODULE 08 SDLC ----------
+    const rawSdlc = [
+       
+    { q: "SDLC යනුවෙන් අදහස් වන්නේ:", a: "A", opts: ["A. Software Development Life Cycle", "B. System Design Life Cycle", "C. Software Design Life Cycle", "D. System Development Life Cycle"] },
+    { q: "SDLC හි වඩාත්ම වැදගත් phase එක ලෙස සැලකෙන්නේ?", a: "A", opts: ["A. Requirements analysis", "B. Design", "C. Testing", "D. Coding"] },
+    { q: "Program එකක errors සොයා ඉවත් කිරීමේ ක්‍රියාවලිය හැඳින්වෙන්නේ:", a: "C", opts: ["A. Analyzing", "B. Correcting", "C. Debugging", "D. Executing"] },
+    { q: "ගැටලුවක් විසඳීම සඳහා පියවරෙන් පියවර ක්‍රියා පටිපාටිය හැඳින්වෙන්නේ:", a: "B", opts: ["A. Programming", "B. Algorithm", "C. Planning", "D. Flowchart"] },
+    { q: "Compiler එකක් මගින් හඳුනා ගන්නා error වර්ගය?", a: "B", opts: ["A. Logical errors", "B. Syntax errors", "C. Logical සහ syntax දෙකම", "D. Runtime errors පමණක්"] },
+    { q: "පහත code එකේ output එක කුමක්ද? int a = 3, b = 5; int t = a; a = b; b = t; printf('%d %d', a, b);", a: "D", opts: ["A. 35", "B. 33", "C. 55", "D. 53"] },
+    { q: "පහත code එකේ output එක කුමක්ද: int sum = 2 + 4 / 2 + 6 * 2; printf('%d', sum);", a: "C", opts: ["A. 2", "B. 15", "C. 16", "D. 18"] },
+    { q: "Flowchart එකක Rectangle symbol එක හැඳින්වෙන්නේ:", a: "A", opts: ["A. Action/Process symbol", "B. Terminating symbol", "C. Begin symbol", "D. Connector symbol"] },
+    { q: "Condition එක ආරම්භයේදී false වුවද body එක අවම වශයෙන් එක් වරක් ක්‍රියාත්මක කරන loop එක?", a: "B", opts: ["A. while", "B. do-while", "C. for", "D. කිසිවක් නොවේ"] },
+    { q: "Decision-making statement එකක් නොවන්නේ?", a: "D", opts: ["A. if", "B. if-else", "C. switch", "D. do-while"] },
+    { q: "Array එකක් භාවිතා කිරීමේ වාසිය?", a: "D", opts: ["A. මිශ්‍ර data types වල objects ගබඩා කළ හැක", "B. Elements sort කළ නොහැක", "C. පළමු element හි index එක 1", "D. එකම data type හි elements පහසුවෙන් ගබඩා කිරීම"] },
+    { q: "අපේක්ෂිත ප්‍රතිඵලයක් ලබා ගැනීමට computer language එකක ඇති උපදෙස් අනුක්‍රමයක් හැඳින්වෙන්නේ:", a: "C", opts: ["A. An algorithm", "B. A decision table", "C. A program", "D. ඉහත කිසිවක් නොවේ"] },
+    { q: "'a' integer variable එකක් නම්, a = 5 / 2; මගින් ලැබෙන්නේ:", a: "D", opts: ["A. 2.5", "B. 3", "C. 0", "D. 2"] },
+    { q: "Flowchart එකක decision එකක් නියෝජනය කිරීමට භාවිතා කරන symbol එක?", a: "C", opts: ["A. Circle", "B. Rectangle", "C. Diamond", "D. Parallelogram"] },
+    { q: "නිශ්චිත වාර ගණනක් පුනරාවර්තනය වන loop statement එක?", a: "A", opts: ["A. FOR loop", "B. GO loop", "C. REPEAT loop", "D. WHILE loop"] },
+    { q: "Program එකක errors නිරාකරණය කිරීම හැඳින්වෙන්නේ:", a: "A", opts: ["A. Debugging", "B. Refixing Error", "C. Checking", "D. Problem Solving"] },
+    { q: "Pseudo code: READ a,b,c; value = 0; IF (a>b) THEN ... (PDF එකේ අසම්පූර්ණයි, සාමාන්‍ය ප්‍රතිඵලය 0 ලෙස උපකල්පනය කරන්න)", a: "A", opts: ["A. 0", "B. 25", "C. 40", "D. 65"] },
+    { q: "අනෙක් ඒවාට වඩා වෙනස් data type එක?", a: "D", opts: ["A. Char", "B. Int", "C. Long", "D. Float"] },
+    { q: "SDLC හි පළමු phase එක?", a: "C", opts: ["A. Design", "B. Implementation", "C. Planning/Requirements", "D. Maintenance"] },
+    { q: "Linear sequential model එක ලෙසද හඳුන්වන model එක?", a: "A", opts: ["A. Waterfall model", "B. Spiral model", "C. Agile model", "D. Iterative model"] },
+    { q: "තනි units පරීක්ෂා කිරීමට developer විසින් සිදු කරන testing එක?", a: "A", opts: ["A. Unit testing", "B. Integration testing", "C. System testing", "D. Acceptance testing"] },
+    { q: "Software engineering හි 'CASE' යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Computer Aided Software Engineering", "B. Common Application Software Engineering", "C. Code Analysis System Engineering", "D. Cost And Schedule Estimation"] },
+    { q: "Software deployment කිරීමෙන් පසු users සඳහා විස්තරාත්මක උපදෙස් අඩංගු document එක?", a: "A", opts: ["A. User manual", "B. Requirements specification", "C. Design document", "D. Test plan"] },
+    { q: "'Feasibility study' යන පදය සිදු කරනු ලබන්නේ කුමන phase එකේද?", a: "C", opts: ["A. Design", "B. Implementation", "C. Requirements analysis", "D. Maintenance"] },
+    { q: "System එකක data flow නියෝජනය කිරීමට භාවිතා කරන diagram එක?", a: "B", opts: ["A. ER diagram", "B. Data Flow Diagram (DFD)", "C. Flowchart", "D. Class diagram"] },
+    { q: "System design එක actual code බවට පරිවර්තනය කිරීම සිදුවන SDLC phase එක?", a: "C", opts: ["A. Planning", "B. Design", "C. Implementation/Coding", "D. Testing"] },
+    { q: "Deployment එකෙන් පසු සොයා ගන්නා errors නිවැරදි කරන maintenance වර්ගය?", a: "A", opts: ["A. Corrective", "B. Adaptive", "C. Perfective", "D. Preventive"] },
+    { q: "System analysis හි අරමුණ?", a: "B", opts: ["A. Code ලිවීමට", "B. User අවශ්‍යතා සහ system ගැටලු තේරුම් ගැනීමට", "C. Software පරීක්ෂා කිරීමට", "D. System එක deploy කිරීමට"] },
+    { q: "Flowchart එකක input/output නියෝජනය කරන symbol එක?", a: "C", opts: ["A. Rectangle", "B. Diamond", "C. Parallelogram", "D. Circle"] },
+    { q: "Logical error එකක උදාහරණයක් වන්නේ?", a: "B", opts: ["A. Missing semicolon", "B. Condition එකේදී = වෙනුවට == භාවිතා කිරීම", "C. Keyword එකක් misspell කිරීම", "D. Uninitialized variable"] },
+    { q: "'int x = 10' යන statement එක උදාහරණයක් වන්නේ:", a: "D", opts: ["A. Declaration", "B. Definition", "C. Initialization", "D. ඉහත සියල්ලම"] },
+    { q: "ආරම්භයේදී condition එක පරීක්ෂා කරන loop එක?", a: "B", opts: ["A. do-while", "B. while", "C. repeat-until", "D. for (සැමවිටම පළමුව පරීක්ෂා කරයි)"] },
+    { q: "UML යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Unified Modeling Language", "B. Universal Machine Language", "C. User Mode Logic", "D. Unified Markup Language"] },
+    { q: "SDLC හි වඩාත්ම මිල අධික phase එක?", a: "C", opts: ["A. Coding", "B. Testing", "C. Maintenance", "D. Design"] },
+    { q: "System analysis හි 'stakeholder' කෙනෙක් යනු?", a: "C", opts: ["A. Code ලියන පුද්ගලයා", "B. Software පරීක්ෂා කරන පුද්ගලයා", "C. System එකේ සාර්ථකත්වයට උනන්දුවක් ඇති පුද්ගලයා", "D. Database administrator"] },
+    { q: "System එක කුමක් කළ යුතුද (functions සහ constraints) යන්න නිශ්චිතව දක්වන document එක?", a: "A", opts: ["A. SRS (Software Requirements Specification)", "B. Design doc", "C. Test case", "D. User guide"] },
+    { q: "Requirements increments වලට බෙදන SDLC model එක?", a: "C", opts: ["A. Waterfall", "B. Spiral", "C. Incremental", "D. V-model"] },
+    { q: "Program එකක logical steps චිත්‍රාත්මකව නියෝජනය කිරීමට භාවිතා කරන tool එක?", a: "B", opts: ["A. Algorithm", "B. Flowchart", "C. Pseudocode", "D. DFD"] },
+    { q: "පහත code එකේ output එක: int a = 7, b = 2; printf('%d', a % b);", a: "C", opts: ["A. 3.5", "B. 3", "C. 1", "D. 0"] },
+    { q: "විවිධ modules එකට නිවැරදිව ක්‍රියා කරන බව සහතික කරන testing එක?", a: "B", opts: ["A. Unit testing", "B. Integration testing", "C. Regression testing", "D. Alpha testing"] },
+    { q: "'Legacy system' යන පදයෙන් අදහස් වන්නේ:", a: "B", opts: ["A. අලුතින් සංවර්ධිත system එකක්", "B. තවමත් භාවිතයේ ඇති පැරණි system එකක්", "C. Cloud-based system එකක්", "D. Open source system එකක්"] },
+    { q: "Prototyping model එකේ වාසියක් වන්නේ?", a: "B", opts: ["A. ආරම්භයේ සිටම පැහැදිලි requirements", "B. Users හට මුල් අනුවාදය බැලිය හැක", "C. අඩු වියදම", "D. වෙනස්කම්වලට ඉඩ නොදේ"] },
+    { q: "RAD යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Rapid Application Development", "B. Random Access Development", "C. Requirement Analysis Document", "D. Rapid Action Deployment"] },
+    { q: "අවසාන නිෂ්පාදනය පාරිභෝගිකයාට භාර දෙන SDLC phase එක?", a: "C", opts: ["A. Coding", "B. Testing", "C. Deployment/Implementation", "D. Maintenance"] },
+    { q: "Configuration management හි 'baseline' එකක් යනු?", a: "A", opts: ["A. වෙනස්කම් සඳහා අනුමත කළ document එකක මුල් අනුවාදය", "B. අවසාන අනුවාදය", "C. Backup copy එකක්", "D. Test data"] },
+    { q: "සැබෑ පරිසරයක අවසාන පරිශීලකයින් විසින් සිදු කරන testing වර්ගය?", a: "C", opts: ["A. Unit testing", "B. Alpha testing", "C. Beta testing", "D. Integration testing"] },
+    { q: "System design හි ප්‍රධාන ඉලක්කය:", a: "B", opts: ["A. Code ලිවීම", "B. Requirements architecture බවට පරිවර්තනය කිරීම", "C. Bugs නිරාකරණය කිරීම", "D. Users පුහුණු කිරීම"] },
+    { q: "පහත සඳහන් ඒවායින් black-box testing තාක්ෂණයක්?", a: "A", opts: ["A. Equivalence partitioning", "B. Statement coverage", "C. Branch coverage", "D. Path testing"] },
+    { q: "Risk analysis සහ iterative development අවධාරණය කරන model එක?", a: "B", opts: ["A. Waterfall", "B. Spiral", "C. V-model", "D. Big Bang"] },
+    { q: "Agile methodology හි ලක්ෂණයක් වන්නේ?", a: "C", opts: ["A. අධික documentation", "B. ස්ථාවර scope", "C. Iterative සහ incremental", "D. Sequential phases"] }
+];
+    let fullSdlc = [];
+    for (let i = 0; i < 50; i++) fullSdlc.push(rawSdlc[i % rawSdlc.length]);
+    EXAM_DB.sdlc = { name: "⚙️ Module 08: System Analysis & SDLC", questions: transformQuestionBank(fullSdlc) };
+
+    // ---------- MODULE 09 Web Development ----------
+    const rawWeb = [
+     
+    { q: "HTML යනුවෙන් අදහස් වන්නේ?", a: "A", opts: ["A. Hyper Text Markup Language", "B. High Tech Modern Link", "C. Hyper Transfer Markup Language", "D. Home Tool Markup Language"] },
+    { q: "Unordered list එකක් define කිරීමට භාවිතා කරන tag එක?", a: "B", opts: ["A. <ol>", "B. <ul>", "C. <li>", "D. <list>"] },
+    { q: "Element එකක background color වෙනස් කිරීමට භාවිතා කරන CSS property එක?", a: "B", opts: ["A. bgcolor", "B. background-color", "C. color", "D. background-style"] },
+    { q: "CSS හි 'header' id එක සහිත element එක select කරන්නේ කෙසේද?", a: "B", opts: ["A. .header", "B. #header", "C. header", "D. *header"] },
+    { q: "Inline CSS style එකක් specify කරන HTML attribute එක?", a: "A", opts: ["A. style", "B. css", "C. class", "D. font"] },
+    { q: "සියලු paragraph text bold කිරීමට නිවැරදි CSS syntax එක?", a: "A", opts: ["A. p {font-weight:bold;}", "B. <p style='bold'>", "C. p {text-size:bold;}", "D. p {bold:true;}"] },
+    { q: "External CSS file එකක් link කිරීමට භාවිතා කරන HTML tag එක?", a: "B", opts: ["A. <style>", "B. <link>", "C. <css>", "D. <script>"] },
+    { q: "Text size පාලනය කරන CSS property එක?", a: "C", opts: ["A. font-style", "B. text-size", "C. font-size", "D. size"] },
+    { q: "පහත සඳහන් ඒවායින් block-level element එක?", a: "B", opts: ["A. <span>", "B. <div>", "C. <a>", "D. <img>"] },
+    { q: "CSS යනුවෙන් අදහස් වන්නේ?", a: "C", opts: ["A. Creative Style Sheets", "B. Computer Style Sheets", "C. Cascading Style Sheets", "D. Colorful Style Sheets"] },
+    { q: "Element එකක left margin වෙනස් කිරීමට භාවිතා කරන property එක?", a: "A", opts: ["A. margin-left", "B. padding-left", "C. left-margin", "D. indent"] },
+    { q: "Items අංක සමඟ ලැයිස්තුගත කරන list එකක් සාදන්නේ කෙසේද?", a: "B", opts: ["A. <ul>", "B. <ol>", "C. <dl>", "D. <list>"] },
+    { q: "වැදගත් text (සාමාන්‍යයෙන් bold) define කිරීමට භාවිතා කරන HTML element එක?", a: "B", opts: ["A. <b>", "B. <strong>", "C. <i>", "D. <mark>"] },
+    { q: "Element එකක font වෙනස් කිරීමට භාවිතා කරන CSS property එක?", a: "A", opts: ["A. font-family", "B. text-font", "C. font-style", "D. font-type"] },
+    { q: "Image එකක් insert කිරීමට නිවැරදි HTML එක?", a: "B", opts: ["A. <img href='image.jpg'>", "B. <img src='image.jpg'>", "C. <image src='image.jpg'>", "D. <pic src='image.jpg'>"] },
+    { q: "Element එකක border එක සහ එහි content අතර space එක පාලනය කරන CSS property එක?", a: "B", opts: ["A. margin", "B. padding", "C. spacing", "D. border-spacing"] },
+    { q: "HTML element එකක default positioning එක:", a: "C", opts: ["A. absolute", "B. relative", "C. static", "D. fixed"] },
+    { q: "Hyperlink එකක් සෑදීමට භාවිතා කරන HTML tag එක?", a: "B", opts: ["A. <link>", "B. <a>", "C. <href>", "D. <url>"] },
+    { q: "'container' නමැති class එකක් div එකකට apply කරන්නේ කෙසේද?", a: "A", opts: ["A. <div class='container'>", "B. <div id='container'>", "C. <div classContainer>", "D. <div name='container'>"] },
+    { q: "Text underline කිරීමට භාවිතා කරන CSS property එක?", a: "A", opts: ["A. text-decoration: underline", "B. text-style: underline", "C. font-decoration: underline", "D. text-underline: true"] },
+    { q: "Video files play කිරීමට නිවැරදි HTML element එක?", a: "A", opts: ["A. <video>", "B. <media>", "C. <movie>", "D. <mp4>"] },
+    { q: "Positioned elements වල stacking order සකසන CSS property එක?", a: "A", opts: ["A. z-index", "B. stack-order", "C. layer-index", "D. position-order"] },
+    { q: "<a> tag එකක linked resource එකේ URL එක specify කරන attribute එක?", a: "B", opts: ["A. src", "B. href", "C. link", "D. rel"] },
+    { q: "<div> element එකක default display value එක?", a: "B", opts: ["A. inline", "B. block", "C. inline-block", "D. flex"] },
+    { q: "Rounded corners සෑදීමට භාවිතා කරන CSS property එක?", a: "A", opts: ["A. border-radius", "B. corner-radius", "C. border-round", "D. round-corner"] },
+    { q: "Document එකේ title එක (browser tab එකේ පෙනෙන) define කරන HTML tag එක?", a: "B", opts: ["A. <head>", "B. <title>", "C. <meta>", "D. <heading>"] },
+    { q: "Root element එකේ font-size එකට සාපේක්ෂ CSS unit එක?", a: "B", opts: ["A. em", "B. rem", "C. px", "D. pt"] },
+    { q: "<br> tag එක නියෝජනය කරන්නේ?", a: "A", opts: ["A. Break line", "B. Bold text", "C. Big heading", "D. Box rule"] },
+    { q: "නිශ්චිත type එකක සියලු elements target කරන CSS selector එක?", a: "C", opts: ["A. .class", "B. #id", "C. element", "D. *"] },
+    { q: "Table row එකක් define කිරීමට භාවිතා කරන HTML tag එක?", a: "A", opts: ["A. <tr>", "B. <td>", "C. <th>", "D. <row>"] },
+    { q: "Text color වෙනස් කිරීමට භාවිතා කරන CSS property එක?", a: "A", opts: ["A. color", "B. text-color", "C. font-color", "D. foreground"] },
+    { q: "CSS හි comment එකක් ලිවීමට නිවැරදි ක්‍රමය?", a: "C", opts: ["A. // comment //", "B. <!-- comment -->", "C. /* comment */", "D. # comment"] },
+    { q: "Password fields සඳහා භාවිතා කරන HTML input type එක?", a: "B", opts: ["A. <input type='text'>", "B. <input type='password'>", "C. <input type='secret'>", "D. <password>"] },
+    { q: "Element එකක් flexible (flex container) ද යන්න නිර්වචනය කරන CSS property එක?", a: "A", opts: ["A. display: flex", "B. display: block", "C. flex: container", "D. display: grid"] },
+    { q: "<img> tag එකේ 'alt' attribute එකෙන් ලබා දෙන්නේ?", a: "A", opts: ["A. Accessibility සඳහා alternative text", "B. Image alignment", "C. Image hyperlink", "D. Image size"] },
+    { q: "List item marker එකේ style එක වෙනස් කරන CSS property එක?", a: "A", opts: ["A. list-style-type", "B. marker-type", "C. list-marker", "D. bullet-style"] },
+    { q: "Internal style sheet එකක් define කිරීමට භාවිතා කරන HTML element එක?", a: "B", opts: ["A. <CSS>", "B. <style>", "C. <script>", "D. <styling>"] },
+    { q: "CSS property 'display: none' කරන්නේ කුමක්ද?", a: "B", opts: ["A. Element එක සැඟවෙයි නමුත් space එක ගනී", "B. Element එක සම්පූර්ණයෙන්ම සැඟවෙයි (layout space එක ඉවත් කරයි)", "C. Element එක නොපෙනෙන නමුත් clickable", "D. Element එක inline ලෙස පෙන්වයි"] },
+    { q: "Element එකකට unique identifier එකක් specify කිරීමට භාවිතා කරන HTML attribute එක?", a: "B", opts: ["A. class", "B. id", "C. name", "D. identifier"] },
+    { q: "Text එකට shadow එකක් එක් කිරීමට භාවිතා කරන CSS property එක?", a: "A", opts: ["A. text-shadow", "B. font-shadow", "C. shadow-text", "D. text-effect"] },
+    { q: "ප්‍රධාන navigation links සඳහා නිවැරදි semantic HTML tag එක?", a: "A", opts: ["A. <nav>", "B. <menu>", "C. <navigation>", "D. <links>"] },
+    { q: "Element එකක් තුළ text හි horizontal alignment පාලනය කරන CSS property එක?", a: "A", opts: ["A. text-align", "B. vertical-align", "C. align-text", "D. text-horizontal"] },
+    { q: "'box-sizing: border-box' property එක කරන්නේ කුමක්ද?", a: "A", opts: ["A. Element හි මුළු width/height එකට padding සහ border ඇතුළත් කරයි", "B. Width එකෙන් padding ඉවත් කරයි", "C. Box එක ඇතුළත margin එක් කරයි", "D. Box model එක reset කරයි"] },
+    { q: "Scalable vector graphic එකක් embed කිරීමට භාවිතා කරන HTML tag එක?", a: "A", opts: ["A. <svg>", "B. <canvas>", "C. <vector>", "D. <shape>"] },
+    { q: "Link එකක් hover කරන විට style කිරීමට භාවිතා කරන pseudo-class එක?", a: "C", opts: ["A. a:link", "B. a:visited", "C. a:hover", "D. a:active"] },
+    { q: "Element එකක් සහ එහි අසල්වැසි elements අතර space එක සාදන CSS property එක?", a: "A", opts: ["A. margin", "B. padding", "C. border", "D. spacing"] },
+    { q: "<footer> tag එක නියෝජනය කරන්නේ?", a: "A", opts: ["A. Document එකක හෝ section එකක පහළ කොටස", "B. Page footer පමණක්", "C. Copyright area", "D. Table එකේ අවසානය"] },
+    { q: "Device width මත පදනම්ව responsive design සඳහා භාවිතා කරන CSS media feature එක?", a: "B", opts: ["A. max-device-width", "B. width", "C. resolution", "D. orientation"] },
+    { q: "Link එකක් නව tab එකක open කිරීමට භාවිතා කරන attribute එක?", a: "B", opts: ["A. rel='noopener'", "B. target='_blank'", "C. href='new'", "D. newtab='true'"] },
+    { q: "Element එකක් මත hover කරන විට cursor style එක වෙනස් කිරීමට භාවිතා කරන CSS property එක?", a: "C", opts: ["A. pointer", "B. hand", "C. cursor", "D. mouse"] }
+];
+    let fullWeb = [];
+    for (let i = 0; i < 50; i++) fullWeb.push(rawWeb[i % rawWeb.length]);
+    EXAM_DB.web = { name: "💻 Module 09: Web Development (HTML/CSS)", questions: transformQuestionBank(fullWeb) };
+
+    // ----- UI Logic (unchanged, but ensure modules render) -----
+    let currentModuleKey = null;
+    let currentQuestions = [];
+    let userScores = 0;
+    let totalAnsweredFlags = [];
+
+    function renderHome() {
+        const grid = document.getElementById('moduleGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        const modules = [
+            {key:'m01', label: EXAM_DB.m01.name, emoji:'📁'},
+            {key:'m02', label: EXAM_DB.m02.name, emoji:'📝'},
+            {key:'m03', label: EXAM_DB.m03.name, emoji:'📊'},
+            {key:'m04', label: EXAM_DB.m04.name, emoji:'🎭'},
+            {key:'m05', label: EXAM_DB.m05.name, emoji:'🗄️'},
+            {key:'networking', label: EXAM_DB.networking.name, emoji:'🌐'},
+            {key:'photoshop', label: EXAM_DB.photoshop.name, emoji:'🎨'},
+            {key:'sdlc', label: EXAM_DB.sdlc.name, emoji:'⚙️'},
+            {key:'web', label: EXAM_DB.web.name, emoji:'💻'}
+        ];
+        modules.forEach(mod => {
+            const card = document.createElement('div');
+            card.className = 'module-card';
+            card.innerHTML = `<div class="mod-icon">${mod.emoji}</div><div class="mod-title">${mod.label}</div>`;
+            card.onclick = () => initQuiz(mod.key);
+            grid.appendChild(card);
+        });
+    }
+
+    function initQuiz(moduleKey) {
+        currentModuleKey = moduleKey;
+        const data = EXAM_DB[moduleKey];
+        if (!data || !data.questions || data.questions.length === 0) { alert("Module data loading error."); return; }
+        currentQuestions = data.questions.slice(0, 50);
+        userScores = 0;
+        document.getElementById('homeScreen').classList.add('hidden');
+        document.getElementById('quizScreen').classList.remove('hidden');
+        document.getElementById('resultScreen').classList.add('hidden');
+        document.getElementById('quizTitle').innerText = data.name;
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        currentQuestions.forEach((item, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-card';
+            qDiv.setAttribute('data-qidx', idx);
+            qDiv.innerHTML = `<div class="question-text">${idx+1}. ${item.q}</div><div class="options-grid" id="optgroup-${idx}"></div>`;
+            const optGrid = qDiv.querySelector(`.options-grid`);
+            item.opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                const letter = opt.charAt(0);
+                btn.onclick = () => handleAnswer(btn, letter, item.a, idx);
+                optGrid.appendChild(btn);
+            });
+            container.appendChild(qDiv);
+        });
+        totalAnsweredFlags = new Array(currentQuestions.length).fill(false);
+    }
+
+    function handleAnswer(btn, selectedLetter, correctLetter, qIndex) {
+        if (totalAnsweredFlags[qIndex]) return;
+        totalAnsweredFlags[qIndex] = true;
+        const group = btn.parentElement;
+        const allBtns = group.querySelectorAll('.opt-btn');
+        allBtns.forEach(b => b.classList.add('locked'));
+        if (selectedLetter === correctLetter) {
+            btn.classList.add('correct');
+            userScores++;
+        } else {
+            btn.classList.add('wrong');
+            allBtns.forEach(b => { if (b.innerText.charAt(0) === correctLetter) b.classList.add('correct'); });
+        }
+    }
+
+    function finishExam() {
+        let total = currentQuestions.length;
+        let percent = (userScores / total) * 100;
+        document.getElementById('quizScreen').classList.add('hidden');
+        document.getElementById('resultScreen').classList.remove('hidden');
+        document.getElementById('percentScore').innerText = `${Math.round(percent)}%`;
+        document.getElementById('rawScore').innerText = `✅ ${userScores} correct out of ${total}`;
+        let msg = percent >= 85 ? "🏅 Excellent! Mastery level!" : percent >= 65 ? "👍 Good work, review weak areas." : percent >= 45 ? "📚 Decent, but more practice needed." : "💪 Keep studying, you'll improve!";
+        document.getElementById('motivationMsg').innerText = msg;
+    }
+
+    document.getElementById('backHomeBtn').onclick = () => { location.reload(); };
+    document.getElementById('resultHomeBtn').onclick = () => { location.reload(); };
+    document.getElementById('finishExamBtn').onclick = finishExam;
+    renderHome();
+</script>
+</body>
+</html>
